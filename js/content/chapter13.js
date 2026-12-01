@@ -231,6 +231,7 @@
         G.unlock(s, 'tribunal');
       },
       text: (s) => [
+        '@img assets/img/env/e67-jury-interview.webp|JURY, Level 4',
         MAG,
         '@say The Magistrate|You are summoned to the Court of the Nexus at 18:00 to answer charges laid before JURY. You may bring evidence. You may not bring a defender. There is no defender.',
         '@sys THE CHARGES · ' + C(s).charges.map((c, i) => `${i + 1}. ${c}`).join(' · '),

@@ -101,6 +101,7 @@
       text: (s) => {
         const q = s.iq;
         return [
+          q.round === 0 ? '@img assets/img/env/e67-jury-interview.webp|Interview 2, Level 4' : null,
           q.round === 0 ? `@doc SUBJECT: ${q.name.toUpperCase()}\nALLEGATION: ${q.desc}\nCYCLES REMAINING: 3` : `@sys Cycle ${q.round + 1} of 3.`,
           q.round === 0 ? 'The bulb hums. The fan ticks. The subject looks at your lenses and finds nothing there to look at.' : q.fear >= 4 ? 'The subject is shaking now. Not all of it is fear of you. Some of it is fear of what they might say.' : q.trust >= 3 ? 'The subject is leaning toward you a little, the way people do with someone they have decided might be human.' : 'The subject waits. They have learned that waiting is all a citizen is allowed to do.',
           `@sys FEAR ${'▮'.repeat(Math.max(0, q.fear))}${'▯'.repeat(Math.max(0, 6 - q.fear))} · TRUST ${'▮'.repeat(Math.max(0, q.trust))}${'▯'.repeat(Math.max(0, 6 - q.trust))} · INSIGHT ${'▮'.repeat(Math.max(0, q.insight))}${'▯'.repeat(Math.max(0, 6 - q.insight))}`,
@@ -965,7 +966,7 @@
   G.addCodex({
     interrogation: {
       title: 'JURY interrogation procedure',
-      body: `<p>An interrogation lasts three cycles. In each cycle the interrogator chooses an approach:</p>
+      body: `<img src="assets/img/env/e67-jury-interview.webp" alt="A JURY interview room" loading="lazy"><p>An interrogation lasts three cycles. In each cycle the interrogator chooses an approach:</p>
       <table>
         <tr><td>PRESS</td><td>Authority. Raises fear.</td></tr>
         <tr><td>LIE</td><td>Deception. Raises insight — the subject believes the game is already lost.</td></tr>

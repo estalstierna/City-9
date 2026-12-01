@@ -23,6 +23,7 @@
     'e64-broadcast-plaza5': { rain: 1.5, wind: 0.2, lamps: [[0.1, 0.14, 'amber', 0.04], [0.04, 0.28, 'amber', 0.03]], pulse: [[0.6, 0.35, 'cyan', 0.3], [0.26, 0.14, 'cyan', 0.03]], fog: 0.6 },
     'e65-spire-hall': { motes: { x: 0.52, y: 0.0, w: 0.3, h: 0.7, n: 80 }, pulse: [[0.44, 0.58, 'cyan', 0.18], [0.03, 0.5, 'cyan', 0.05], [0.95, 0.5, 'cyan', 0.05]], search: { x: 0.64, y: 0.0, a: 1.05, sweep: 0.03, len: 0.5 }, fog: 0.4 },
     'e66-mask-hud': { rain: 0.5, wind: 0.1, pulse: [[0.5, 0.57, 'cyan', 0.05], [0.72, 0.25, 'cyan', 0.05]], lamps: [[0.75, 0.52, 'amber', 0.03]], fog: 0.3 },
+    'e67-jury-interview': { lamps: [[0.49, 0.1, 'white', 0.14]], pulse: [[0.1, 0.4, 'cyan', 0.02], [0.4, 0.62, 'cyan', 0.03], [0.95, 0.35, 'amber', 0.02]], motes: { x: 0.4, y: 0.1, w: 0.22, h: 0.6, n: 70 }, flicker: 1, fog: 0.3 },
     'e58-np-yard-turns': { rain: 1.2, wind: 0.3, search: { x: 0.66, y: 0.07, a: 0.2, sweep: 0.5, len: 0.55 }, pulse: [[0.7, 0.45, 'cyan', 0.14]], lamps: [[0.4, 0.3, 'amber', 0.05], [0.1, 0.3, 'amber', 0.04]], fog: 0.8, flash: 1 },
   };
 
