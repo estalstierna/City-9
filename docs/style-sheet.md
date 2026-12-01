@@ -2458,3 +2458,14 @@ Bifoga: 1 master-a · 2 citizen-base · 3 uniform-npg. Fil i spelet: `npg-prison
 
 
 **NPG4 Rev 2 (2026-11-17):** fångarna ändrade till institutionsjacka i kolsvart med grå axelpartier och grå fickkanter, knäppt front, ID-plåt på vänster bröst och stort nummer på ryggen, ingen mössa (palett #2B2E2F kol, #8F9296 grå). Bifoga aldrig fotoreferensen av verklig person; beskriv plagget i texten. Hela prompten finns i chatten.
+
+## 5ak. SECTORIAL COMMANDER (SeC) 81185
+
+| Bild | Fil i spelet | Bifoga i ordning |
+|---|---|---|
+| SEC1 Konceptark (rustad paradbeklädnad, ingen trenchcoat) | `uniform-sec.jpg` | 1 command-sheet · 2 ranks-command · 3 master-a |
+| SEC2 Porträtt (4:5, hjälmen på) | `portraits/sec.jpg` | 1 portraits/vigil · 2 command-sheet · 3 uniform-sec |
+
+ID: `CCA.C9.D1` / `HC-SeC-81185`. Samma hjälm som AdC och CmD med TRE guldstreck, svart armband med guldkant, ETT brett guldstreck och tre guldstjärnor. Plagg: svart plasteel-bröstharnesk med mittrygg och guldlinjer, tung axelplatta på VÄNSTER axel (tre upphöjda guldlinjer), kort halvmantel på HÖGER axel, höftskydd (tassets), kragskydd. Ingen lång rock. Promptarna finns i chatten (2026-12-01).
+
+I spelet när bilderna finns: codex-post *The Sectorial Commander* (grupp CCA Hierarchy, rättar raden om "long black greatcoat"), porträtt `sec` i `G.PEOPLE`, och ett kort framträdande på plattformen i City 17 i slutet av kapitel 14, där SeC tar emot din rapport.
