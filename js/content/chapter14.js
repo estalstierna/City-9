@@ -355,7 +355,29 @@
         }[c.outcome];
         return [o, c.flags.clerk ? (c.side === 'union' ? 'The clerk looks at you across the platform at City 17 once, over a Warden’s shoulder, before he is taken away.' : 'The clerk is gone before the light is up. Somebody had him out of the wagon in the dark. He did not say goodbye.') : null, c.flags.deal ? 'Maren catches your eye on the platform and shrugs, politely. The offer was only good until the tunnel.' : null];
       },
-      choices: [{ t: 'Get off the train.', go: 'c14_end' }],
+      choices: [{ t: 'Get off the train.', go: 'c14_sec' }],
+    },
+    c14_sec: {
+      title: 'City 17 — the platform',
+      enter: (s) => G.unlock(s, 'sectorial'),
+      text: (s) => {
+        const c = C(s);
+        return [
+          '@portrait assets/img/portraits/sec-full.webp|CCA.C9.D1-HC-SeC-81185',
+          'On the platform at City 17 a figure is waiting that you have never seen, only heard of. Not the long coat of a Field Commander: black plasteel, a heavy plate on the left shoulder, a short gold-edged cape on the right, and over the crown of a graphite helmet, three thin gold lines. The armband says **HC-SeC-81185**. A Sectorial Commander.',
+          c.flags.deal ? 'Maren is standing a pace behind the Commander, with the steel case in her hand. She does not look at you.' : null,
+          '@say Sectorial Commander|The escort. A report, please. In order. And the number of wagons, because we have been counting them.',
+          c.outcome === 'freed' ? '@say Sectorial Commander|(a long pause) I find that I am not surprised.' : c.outcome === 'held' ? '@say Sectorial Commander|Efficient. The Sector will remember that someone could be depended upon.' : '@say Sectorial Commander|It is a hard thing to bring a train through a tunnel. I have noted that you did.',
+          '@sys The helmet does not move. The lenses do not blink. It is the first time you have stood in front of the rank above Vigil’s, and you understand, without being told, that it is the first time it has stood in front of you.',
+        ];
+      },
+      choices: (s) => {
+        const c = C(s);
+        const l = [{ t: 'Report in full, as written.', tag: 'BY THE BOOK', tagCls: 'loyal', fx: (st) => ((C(st).sec = 'full'), { merit: 5, lp: 2 }), go: 'c14_end' }];
+        l.push({ t: 'Report the train. Leave out what happened in the tunnel.', tag: 'RISK', tagCls: 'risk', fx: (st) => ((C(st).sec = 'edited'), { merit: 1, susp: 3, cons: 1 }), go: 'c14_end' });
+        if (c.flags.clerk) l.push({ t: 'Ask for the clerk from Wagon 3 to be kept alive.', tag: 'MERCY', tagCls: 'mercy', fx: (st) => ((C(st).sec = 'clerk'), { cons: 3, susp: 4, merit: -2 }), go: 'c14_end' });
+        return l;
+      },
     },
     c14_end: {
       checkpoint: true,
@@ -366,7 +388,7 @@
         if (c.endDay === undefined) c.endDay = s.day;
       },
       text: (s) => [
-        `@doc ${G.desig(s)}\nDIVISION: ${s.div}\nRANK: ${G.RANK_NAMES[s.rank].toUpperCase()}\nTHE TUNNEL: ${C(s).outcome.toUpperCase()}\nSAVED: ${C(s).saved} · LOST: ${C(s).lost}`,
+        `@doc ${G.desig(s)}\nDIVISION: ${s.div}\nRANK: ${G.RANK_NAMES[s.rank].toUpperCase()}\nREPORT TO THE SeC: ${(C(s).sec || 'full').toUpperCase()}\nTHE TUNNEL: ${C(s).outcome.toUpperCase()}\nSAVED: ${C(s).saved} · LOST: ${C(s).lost}`,
         '@sys CHAPTER FOURTEEN COMPLETE. City 17 is a day closer, and so is whatever is waiting in it.',
       ],
       choices: [{ t: 'Return to duty.', go: 'u_duty_end' }],
@@ -374,10 +396,16 @@
   });
 
   G.addCodex({
+    sectorial: {
+      title: 'The Sectorial Commander',
+      body: '<img src="assets/img/uniform-sec.webp" alt="Sectorial Commander: command battle-dress" loading="lazy"><img src="assets/img/portraits/sec-full.webp" alt="CCA.C9.D1-HC-SeC-81185" loading="lazy" style="max-width:360px"><p>The highest field rank of Civil Protection. A Sectorial Commander (SeC) commands a whole sector from the Sector’s own headquarters and answers to the Administration. The rank wears no long coat: a black plasteel cuirass with a raised central ridge, a heavy pauldron on the left shoulder with three gold lines, a short half-cape edged in gold on the right, and the High Command helmet of polished graphite with three gold lines over the crown. The black armband carries one wide gold bar and three gold stars. Designation: <i>CCA.C9.D1 / HC-SeC-81185</i>.</p>',
+    },
     northbound: {
       title: 'The Northbound',
       body: '<img src="assets/img/env/e61-train-cutaway.webp" alt="The Northbound" loading="lazy"><p>The Union’s transport trains run to a schedule the Union keeps. A prisoner train is escorted by the garrison that loads it, with a driver, a brakeman and a Sector envoy aboard. An escort is responsible for everything on it and in command of nothing. Tunnel 9 is a mile of unlit track with a signal at each end, and a cutting on the north side where a train can be stopped from the hillside.</p>',
     },
   });
   G.CODEX_GROUPS.find((g) => g.title === 'City 9').ids.push('northbound');
+  G.CODEX_GROUPS.find((g) => g.title === 'Civil Protection').ids.push('sectorial');
+  G.PEOPLE.sec = { name: 'Sectorial Commander', role: 'HC-SeC-81185', img: 'sec' };
 })();
