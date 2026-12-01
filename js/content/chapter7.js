@@ -128,6 +128,7 @@
         s.time = 'Night';
       },
       text: (s) => [
+        '@img assets/img/env/e64-broadcast-plaza5.webp|Plaza 5 under the Administrator’s screen',
         '@img assets/img/env/e40-dark-stairs.webp|Stack 14, 21:00',
         'At 21:00 every screen in City 9 goes dark at once, and then every light in District 5. In the silence you hear it start: doors opening on every landing of every Stack, feet on the stairs, a single voice shouting a single syllable, and then a thousand.',
         s.c7.posture === 'nexus' ? 'Your teams are on the Nexus steps, behind sandbags, facing a city that has gone dark.' : s.c7.posture === 'stacks' ? 'Your teams are on the stairs of Stack 14 when the lights go. The people coming down the stairs know your teams’ faces.' : 'Your teams hold the armoury cage and the Plaza 5 hatches. Whatever happens tonight, it will have to come through you to get guns or bread.',

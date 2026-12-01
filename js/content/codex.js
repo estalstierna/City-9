@@ -385,6 +385,7 @@ G.addCodex({
   vehicles: {
     title: 'Civil Protection vehicles',
     body: `<img src="assets/img/vehicle-ptv.webp" alt="PT-V protection team vehicle" loading="lazy">
+    <img src="assets/img/vehicle-arv6.webp" alt="ARV-6 riot transport" loading="lazy"><p>The <b>ARV-6</b> riot transport is the heavier vehicle: a boxy six-wheeled hull with gun-ports, a roof lamp and four smoke tubes, eight benches and restraint rings in the back. A precinct has one, and a precinct borrows it when a crowd is expected.</p>
     <p>The <b>PT-V</b> — Protection Team, Vehicle — is the workhorse of every precinct: a six-wheeled armoured transport built from flat welded steel on a pre-war truck chassis, with a crowd ram on the nose, vision slits instead of windows, a roof cupola with a mounted gun and searchlight, and a scanner mast that reads every biosignal and label in the street it drives down.</p>
     <table>
       <tr><td>Crew</td><td>Driver, gunner in the cupola, and a protection team of up to eight on the rear benches.</td></tr>

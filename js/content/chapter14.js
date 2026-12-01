@@ -359,7 +359,7 @@
     },
     c14_sec: {
       title: 'City 17 — the platform',
-      enter: (s) => G.unlock(s, 'sectorial'),
+      enter: (s) => (G.unlock(s, 'sectorial'), G.unlock(s, 'sectorhall')),
       text: (s) => {
         const c = C(s);
         return [

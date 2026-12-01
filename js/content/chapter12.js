@@ -377,7 +377,8 @@
     np_hack_bad: { text: ['The terminal locks. A small amber light goes on above the door. Somewhere in the tower a bell rings once, quietly.'], choices: [{ t: 'Walk out as if nothing happened.', fx: (st) => ((C(st).res = 'The clerk looks at the floor. Dorn will hear by dinner.'), (C(st).seen[C(st).at] = true), C(st).handled++, tick(st, 1), { susp: 4 }), go: 'np_res' }] },
     np_scan: {
       title: 'Lens scan — the yard',
-      text: ['@sys The yard is a tide. You pull the lens down, and the crowd resolves into numbers: a hundred and forty faces, each with a number, each a person walking, and somewhere in it the few who planned this.'],
+      enter: (s) => G.unlock(s, 'maskview'),
+      text: ['@img assets/img/env/e66-mask-hud.webp|Through the lens', '@sys The yard is a tide. You pull the lens down, and the crowd resolves into numbers: a hundred and forty faces, each with a number, each a person walking, and somewhere in it the few who planned this.'],
       mini: { type: 'scan', opts: { title: 'Processing yard — lens scan', seconds: 34, crowd: 34, targets: 3 }, pass: 'np_scan_ok', fail: 'np_scan_bad', skill: 'perception', diff: 10 },
     },
     np_scan_ok: { text: ['Three numbers marked. The Wardens on the wall take them out of the tide, quietly, and the crowd closes over the gap and keeps walking. Without organisers a crowd is only a crowd.'], choices: [{ t: 'Back to the compound.', fx: (st) => ((C(st).res = 'The yard slows to a stop. Nobody has fired.'), (C(st).ev = C(st).ev.filter((e) => e.node !== C(st).at)), C(st).handled++, apply(st, { order: 8, blood: 0 }), tick(st, 1), { merit: 3, cons: -2, xp: { perception: 1 } }), go: 'np_res' }] },
