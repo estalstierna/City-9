@@ -20,6 +20,7 @@
 
   G.MINIGAMES = G.MINIGAMES || {};
   G.MINIGAMES.crowd = (block, opts, done) => {
+    G.unlock(G.state(), 'crowd');
     const S = G.state();
     const secs = opts.seconds || 40;
     const units = opts.units || 3;

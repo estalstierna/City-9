@@ -45,6 +45,7 @@
 
   /* the cast joins your contacts the day you join the division (and on load for older saves) */
   const meet = (s, note) => {
+    if (s.div && s.phase === 'union') G.unlock(s, s.div.toLowerCase());
     const dc = G.DIV_CAST[s.div];
     if (!dc) return;
     const add = {};
