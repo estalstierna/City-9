@@ -2558,3 +2558,19 @@ Samma regler som 5al/5am. Skillnader: **VECTOR** bär en förseglad gummerad dr�
 **Klara (2026-12-02):** Rev 2 inlagda som `propaganda.jpg` och `citizen-docs.jpg`. Guldmärket (V med ring) sitter på alla fyra affischer och på alla dokument utom några hörn: ransonskortet (01), utegångsförbudet (02, nedre hörnet), bulletinen (04, nedre hörnet) och straffpoängsslippen (05, nedre hörnet) har kvar sina små gamla hörnstämplar (cirklar och trianglar); rubrikbanden har guldmärket. Rubriker, stämplar och slogans är oförändrade och rätt stavade.
 
 **Klara (2026-12-02):** `contraband-sheet.jpg` (codex *Contraband grades*) och `biosignal-sheet.jpg` (codex *Biosignal implant*) inlagda. Anmärkning: CONTRABAND-pistolen är en generell pistol med röd prick-sikte och liknar inte CP-9 fullt ut; batongen och armeringen stämmer.
+
+## 5ap. NYA DIVISIONER: TIDE och CIPHER (planerade, 2026-12-02)
+
+Ordning: **TIDE först** (karta över kanaler och slussar, passar kapitel 9), **CIPHER sedan** (censurbordet, binder ihop direktpejlingen och rättegången i kapitel 13). Varje division behöver: emblem, armband, uniformsark (Rev 3-mallen), tio egna uppdrag, ett minispel, plats i övergångsprovet, codex-post och några scener.
+
+| Division | Färg | Glyf i medaljongen | Roll | Minispel |
+|---|---|---|---|---|
+| TIDE | flodblå-grön #1F4E5F | ankare över tre vågor | flod, damm, slussar, drunknade källare | båtkartan (patrull på kanalerna D3, strömmar och lås) |
+| CIPHER | skiffergrå-silver #8E9AA6 | vinkelparentes med tre lodräta staplar | signaler, censur, kodbrytning, Unionens skärmar | censurbordet (redigera bort ord i brev och sändningar) |
+
+| Bild | Fil i spelet | Bifoga i ordning |
+|---|---|---|
+| Emblem TIDE / CIPHER | `emblems/tide.png`, `emblems/cipher.png` | 1 emblems (bara ramen) · 2 master-b |
+| Armband TIDE / CIPHER | `ref/armband-tide.jpg`, `ref/armband-cipher.jpg` | 1 armbands (bara UNION-bandet) · 2 ref/02-armband · 3 divisionens emblem |
+
+Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C9:D5" i mitten, ramen kopieras exakt från `emblems.jpg`, bara glyfen byts. CIPHER-bandets text är mörk (bandet är ljust). Hela promptarna finns i chatten.
