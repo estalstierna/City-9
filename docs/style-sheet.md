@@ -2580,3 +2580,13 @@ Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C
 **Klara (2026-12-02):** TIDE och CIPHER: `emblems-tide-cipher.jpg` och `armbands-tide-cipher.jpg` inlagda och klippta till `emblems/tide.png`, `emblems/cipher.png`, `ref/armband-tide.jpg`, `ref/armband-cipher.jpg` (dossier läser `emblems/<division>.png`). Kontrollerat: samma ram och storlek på båda emblemen, ankare med tre vågor, parentes med tre staplar, glyferna på banden matchar, "C9:D5" och tre lodräta streck. TIDE-bandet är mörk blågrönt, CIPHER skiffer med mörk text. Nästa: uniformsark Rev 3 för båda (mall 5am).
 
 **TIDE i spelet (2026-12-02):** byggd (`js/content/tide.js`): erbjudande efter kapitel 9, tio uppdrag, kanalpatrull på D3-kartan med egna händelser, codex-post, test. Saknas: **uniformsark Rev 3** (`uniform-tide.jpg`, används i codex-posten och i bifogningslistor) och **enhetsporträtt** (`portraits/unit-tide-ofc.jpg`, `unit-tide-04.jpg`, samt Sluice och Skiff). Tills dess används UNION:s generiska porträtt. TIDE-chefen ska vara DvL-nivå längre fram (ej byggd).
+
+## 5aq. TIDE och CIPHER: uniformsark och enhetsporträtt
+
+| Bild | Fil i spelet | Bifoga i ordning |
+|---|---|---|
+| TIDE 03 | `uniform-tide.jpg` | 1 uniform-union · 2 emblems-tide-cipher · 3 armbands-tide-cipher · 4 weapons-cp · 5 master-a |
+| CIPHER 03 | `uniform-cipher.jpg` | samma fem |
+| Enhetsporträtt (4 på en bild: TIDE 04, TIDE OfC, CIPHER 04, CIPHER OfC) | klipps till `portraits/unit-tide-04`, `unit-tide-ofc`, `unit-cipher-04`, `unit-cipher-ofc` | 1 portraits/mira · 2 uniform-tide · 3 uniform-cipher · 4 ref/ofc-helmet |
+
+Märken (distrikt D5 på både band och märke, som armbandsbilderna): `TIDE-03-47315`, `CIPHER-03-29864`; porträtt `TIDE-04-41258`, `TIDE-OfC-52470` (D3), `CIPHER-04-36907`, `CIPHER-OfC-60413`. **TIDE:** vattenhatt-detaljer (gul-svart uppblåsbar krage, höga gummivadare, oljeskinnsyoke, kastlina, båtshake, djupmätare, vattentät lampa); etiketter BOAT HOOK, THROW-LINE, DEPTH GAUGE, LAMP, CP-9, COLLAR. **CIPHER:** headsetkopp på BÅDA öronen, piskantenn och liten röd REC-lampa (undantag från "ett hörselskydd på vänster öra"), radioryggsäck, handledshandset, kodbok, röd penna; etiketter RADIO PACK, HANDSET, CODE BOOK, RED PEN, CP-9, CABLE. Sluice = unit-tide-ofc, Skiff = unit-tide-04 i spelet. Hela promptarna finns i chatten (2026-12-02).
