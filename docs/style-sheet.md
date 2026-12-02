@@ -2545,3 +2545,12 @@ Hela promptarna finns i chatten (2026-12-02); nästa division som görs ska kopi
 Samma regler som 5al/5am. Skillnader: **VECTOR** bär en förseglad gummerad dräkt ÖVER uniformen och har två filter vid sidorna av käken (inte en burk); märke `VECTOR-03-55190`; etiketter DECON LANCE, SPECIMEN CASE, SAMPLE JARS, HAZARD METER, CP-9, HAZARD TAPE. **GRID** har svetsvisir uppfällt på pannan, koppar-isolerband på överarmar och lår och en kraftcell på ryggen; märke `GRID-03-70448`; etiketter MULTI-DRIVER, DIAGNOSTIC SLATE, POWER CELL, WIRE, CP-9, SCANNER. **VEIL** är en OfC i den svarta uniformen med "The Blank" (ingen synlig ögonöppning, inga burkar, två platta filter längs käken, hörselskivan med antenn på vänster sida), tom medaljong som bara visas i panel 04 och inuti kragen (inte på ärmen), armband med tom cirkel och blank mitt, **inget läsbart märke** (tejpat), ETT brett streck + EN stjärna; etiketter PISTOL, RADIO, HOOD, CARRIER, TAPE, FILTER. Hela promptarna finns i chatten (2026-12-02).
 
 **Klara (2026-12-02):** VECTOR, GRID och VEIL Rev 3 inlagda som `uniform-vector.jpg`, `uniform-grid.jpg` och `uniform-veil.jpg`. Alla tre: ett armband, rätt emblem, en etikett per föremål, hörselskydd/antenn synligt i hjälmpanelens sidovy. VEIL: tom medaljong, tejpat märke utan läsbar text, inget distrikt. Anmärkning: VEIL-armbandet i panel 03 visar ENDAST cirkel, ett streck och en stjärna (rätt) men ingen "bred" skillnad mellan streck och stjärna syns tydligt; kontrollera i spelet.
+
+## 5ao. PROPAGANDA OCH DOKUMENT Rev 2 (Union-märket i stället för divisionsemblemet)
+
+| Bild | Fil i spelet | Bifoga i ordning |
+|---|---|---|
+| Affischer Rev 2 | `propaganda.jpg` (ersätter) | 1 cca-identity · 2 propaganda (bygg om) · 3 env/e01-city (sist) |
+| Dokument Rev 2 | `citizen-docs.jpg` (ersätter) | 1 cca-identity · 2 citizen-docs (bygg om) · 3 master-a (sist) |
+
+Ändring: det runda stålemblemet (en divisions emblem) på varje affisch och dokument byts mot **Union-märket**, CCA:s guldmärke (nedåtriktad V-chevron med en öppen ring ovanför mitten, guld #C9A13B), kopierat exakt från flaggan i `cca-identity.jpg`. Myndighetens grafik använder alltså aldrig en divisions emblem; divisionsemblemen hör bara till uniformerna. Samma regel för all framtida myndighetsgrafik (anslag, skyltar, stämplar): märke = guld-V med ring, uttalad kopieringsregel, DO NOT mot rund stålemblem och hexagon. Hela promptarna finns i chatten (2026-12-02). Fotnot: ändra `Union blue` i texten till `deep blue` i promten, så att ordet inte läses som divisionen UNION.
