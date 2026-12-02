@@ -2507,3 +2507,23 @@ DO NOT include: any grade other than 03; a comparison figure; a crest stripe; pl
 ```
 
 **Klar (2026-12-02):** J1 Rev 3 inlagd som `uniform-jury.jpg` (codex JURY och divisionsöversikten). Kontrollerat: emblemet kopierat, ett armband med tre tunna lodräta streck, ett patch `CCA.C9.D5` / `JURY-03-27410`, ingen crest stripe, en etikett per föremål.
+
+## 5am. DIVISIONSARK Rev 3 (UNION, HELIX, RAZOR, SPEAR; mall för VECTOR, GRID, OA)
+
+| Bild | Fil i spelet | Bifoga i ordning |
+|---|---|---|
+| U1 UNION 03 | `uniform-union.jpg` | 1 uniform-union · 2 emblems · 3 armbands · 4 weapons-cp · 5 master-a |
+| H1 HELIX 03 | `uniform-helix.jpg` | 1 uniform-union · 2 emblems · 3 ref/armband-helix · 4 weapons-cp · 5 master-a |
+| R1 RAZOR 03 | `uniform-razor.jpg` | 1 uniform-union · 2 emblems · 3 armbands · 4 weapons-cp · 5 master-a |
+| S1 SPEAR 03 | `uniform-spear.jpg` | 1 uniform-union · 2 emblems · 3 armbands · 4 weapons-cp · 5 master-a |
+
+Samma regler som JURY Rev 3 (se 5al och *Regler för uniformsark* i design-bible): en grad (03), en figur, ETT armband och ETT beteckningsmärke, uttalad EMBLEM-regel (kopiera exakt, hitta aldrig på, använd bara divisionens emblem på arket), uttalad GEAR-regel (CP-9, CP-7, batong och bojor kopieras exakt från `weapons-cp.jpg`), sex paneler, en DO NOT-rad mot det som gick fel sist. Fem bilagor (en mer än huvudregeln) eftersom gear-arket behövs för pistolen; om verktyget hallucinerar, ta bort armbandsbilden och förlita dig på texten.
+
+| Division | Färg | Emblem | Armband (3 tunna lodräta streck) | Märke | Utrustningsrad (etiketter) | Särdrag |
+|---|---|---|---|---|---|---|
+| UNION | #2F6FB5 | batong med två bågar | blå, "C9:D5" off-white | `UNION-03-52206` | BATON, CP-9, CUFFS, RADIO, ZIP-TIES, LAMP | standardhjälm och -uniform |
+| HELIX | #3FB8A8 / #E9EEF0 | dubbelhelix, turkos båge | vitt med turkos kant, mörk text | `HELIX-03-41905` | SATCHEL, BIOGEL, STRAP, SCANNER, CP-9, BANDAGE | vit hård väska, biogelburkar, inget rött kors |
+| RAZOR | #C9A13B | draksköld delad av ett blad | guld, off-white text (TRE streck, inte fyra som på armbands.jpg) | `RAZOR-03-38815` | CP-7, CP-9, SHIELD, BATON, CUFFS, RADIO | bröst- och lårplåtar, tunga axelplåtar, skölden |
+| SPEAR | #D9641E | spjutspets genom bruten varningstriangel | orange (TRE streck) | `SPEAR-03-64308` | SHOTGUN, CP-9, FLASHBANG, SHELLS, CUTTER, TAPE | två filter på sidorna av käken, visirband, sot och lera |
+
+Hela promptarna finns i chatten (2026-12-02); nästa division som görs ska kopiera strukturen och byta rader i tabellen.
