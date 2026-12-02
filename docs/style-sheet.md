@@ -2570,7 +2570,6 @@ Ordning: **TIDE först** (karta över kanaler och slussar, passar kapitel 9), **
 
 | Bild | Fil i spelet | Bifoga i ordning |
 |---|---|---|
-| Emblem TIDE / CIPHER | `emblems/tide.png`, `emblems/cipher.png` | 1 emblems (bara ramen) · 2 master-b |
-| Armband TIDE / CIPHER | `ref/armband-tide.jpg`, `ref/armband-cipher.jpg` | 1 armbands (bara UNION-bandet) · 2 ref/02-armband · 3 divisionens emblem |
+| Emblem och armband för båda, på EN bild (2 x 2: emblemen överst, varje band under sitt emblem) | `emblems-tide-cipher.jpg` (klipps sedan till `emblems/tide.png`, `emblems/cipher.png`, `ref/armband-tide.jpg`, `ref/armband-cipher.jpg`) | 1 emblems (bara ramen) · 2 armbands (bara UNION-bandet) · 3 ref/02-armband · 4 master-a (sist) |
 
 Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C9:D5" i mitten, ramen kopieras exakt från `emblems.jpg`, bara glyfen byts. CIPHER-bandets text är mörk (bandet är ljust). Hela promptarna finns i chatten.
