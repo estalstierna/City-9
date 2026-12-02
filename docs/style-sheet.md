@@ -2533,3 +2533,13 @@ Hela promptarna finns i chatten (2026-12-02); nästa division som görs ska kopi
 **OA Rev 3 (2026-12-02):** `uniform-oa.jpg` ersätts. Bifoga 1 uniform-union · 2 emblems · 3 armbands (bara bandet märkt OA) · 4 weapons-cp · 5 master-a. Skiljer sig från de andra divisionsarken: figuren är en **OfC** (inte 03), eftersom OA är officersutbildningen, och OA är den enda divisionen i **lång mörk dubbelknäppt rock** (mid-calf, kragspetsar med silverpinnar, violett kantlist, officersbälte med bröstrem). Violett #6B4FA0 (inte guld: guld är High Command). Hjälmen har violett crest stripe med silverkant (officer). Armband: ETT brett LODRÄTT silverstreck + EN stjärna. Märke: `CCA.C9.D5` / `OA-OfC-18734`. Utrustningsrad: CP-9, BATON, STRAP, SLATE, MANUAL, PINS. Hjälmpanelens sidovy ska visa hörselskydd och antenn (se kontrollraden ovan). Hela promten finns i chatten.
 
 **Klara (2026-12-02):** Rev 3-arken för UNION, HELIX, RAZOR, SPEAR, JURY och OA är inlagda som `uniform-<division>.jpg`. Anmärkningar vid mottagande: SPEAR-hjälmen fick en orange rand och en skärm (kan läsas som crest stripe, som bara hör till officerare); UNION-ärmmärket och frontvyns armband är små men märket läser rätt i panel 03; alla sex har exakt ett armband, ett märke, rätt emblem och en etikett per föremål.
+
+## 5an. VECTOR, GRID och VEIL, Rev 3
+
+| Bild | Fil i spelet | Bifoga i ordning |
+|---|---|---|
+| V1 VECTOR 03 | `uniform-vector.jpg` | 1 uniform-union · 2 emblems-new · 3 armbands-new · 4 weapons-cp · 5 master-a |
+| G1 GRID 03 | `uniform-grid.jpg` | 1 uniform-union · 2 emblems-new · 3 armbands-new · 4 weapons-cp · 5 master-a |
+| VE1 VEIL OfC | `uniform-veil.jpg` | 1 uniform-veil (nuvarande Rev 3: grunden) · 2 emblems/veil.png · 3 armbands-new (bara VEIL) · 4 master-a |
+
+Samma regler som 5al/5am. Skillnader: **VECTOR** bär en förseglad gummerad dräkt ÖVER uniformen och har två filter vid sidorna av käken (inte en burk); märke `VECTOR-03-55190`; etiketter DECON LANCE, SPECIMEN CASE, SAMPLE JARS, HAZARD METER, CP-9, HAZARD TAPE. **GRID** har svetsvisir uppfällt på pannan, koppar-isolerband på överarmar och lår och en kraftcell på ryggen; märke `GRID-03-70448`; etiketter MULTI-DRIVER, DIAGNOSTIC SLATE, POWER CELL, WIRE, CP-9, SCANNER. **VEIL** är en OfC i den svarta uniformen med "The Blank" (ingen synlig ögonöppning, inga burkar, två platta filter längs käken, hörselskivan med antenn på vänster sida), tom medaljong som bara visas i panel 04 och inuti kragen (inte på ärmen), armband med tom cirkel och blank mitt, **inget läsbart märke** (tejpat), ETT brett streck + EN stjärna; etiketter PISTOL, RADIO, HOOD, CARRIER, TAPE, FILTER. Hela promptarna finns i chatten (2026-12-02).
