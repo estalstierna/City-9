@@ -2576,3 +2576,5 @@ Ordning: **TIDE först** (karta över kanaler och slussar, passar kapitel 9), **
 **Rättat 2026-12-02:** två bilder (en med båda emblemen, en med båda banden), inte en kombinerad 2 x 2 eller fyra separata. Arken följer `emblems-new.jpg` och `armbands-new.jpg`. Armbanden använder "C9:D5" (referensens "C9:D1" är High Command-distriktet).
 
 Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C9:D5" i mitten, ramen kopieras exakt från `emblems.jpg`, bara glyfen byts. CIPHER-bandets text är mörk (bandet är ljust). Hela promptarna finns i chatten.
+
+**Klara (2026-12-02):** TIDE och CIPHER: `emblems-tide-cipher.jpg` och `armbands-tide-cipher.jpg` inlagda och klippta till `emblems/tide.png`, `emblems/cipher.png`, `ref/armband-tide.jpg`, `ref/armband-cipher.jpg` (dossier läser `emblems/<division>.png`). Kontrollerat: samma ram och storlek på båda emblemen, ankare med tre vågor, parentes med tre staplar, glyferna på banden matchar, "C9:D5" och tre lodräta streck. TIDE-bandet är mörk blågrönt, CIPHER skiffer med mörk text. Nästa: uniformsark Rev 3 för båda (mall 5am).
