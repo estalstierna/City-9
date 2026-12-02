@@ -202,6 +202,17 @@ DO NOT include: unlabelled equipment; the designation printed on the jacket; hor
 STYLE: gritty semi-realistic dystopian concept art, production design sheet quality, Eastern-European brutalist occupation aesthetic, cold overcast lighting from upper left, desaturated steel-grey palette with [colour] accents, crisp linework under painted rendering, subtle film grain, clean orthographic presentation, all text sharp and correctly spelled.
 ```
 
+### Regler för uniformsark (lärdom från JURY Rev 2, 2026-12-02)
+
+Bildverktyget börjar hitta på när ett ark innehåller för mycket. Följ detta för **alla** uniform- och divisionsark:
+1. **En grad, en figur** per ark. Andra grader (EpU, officer, DvL) får egna ark. EpU har sitt eget ark (`uniform-epu.jpg`) och tas inte med i divisionsarken.
+2. **Ett armband och ett beteckningsmärke** per ark, aldrig tre i rad. Rangstrecken står i texten, exakt antal.
+3. **Ingen jämförelsepanel** ("CONTRAST" mot en annan division). Den ger påhitt i båda figurerna.
+4. **Emblemet kopieras exakt** från den bifogade bilden. Skriv alltid en uttalad EMBLEM-regel: *copy it exactly, never invent, redraw, simplify, mirror or recolour; if unclear, copy the attached image as closely as possible*. Den gäller både ärmmärket och emblempanelen.
+5. **Max fyra bilagor**: grundsnitt (`uniform-union.jpg`), emblem, armbandsreferens (`ref/armband-<division>.jpg`) och `master-a.jpg` sist. Beskriv vapen i text i stället för att bifoga arket.
+6. **Högst sex paneler**: turnaround, hjälm, armband och märke, emblem, utrustning (en rad, en etikett per föremål), detaljer.
+7. Lägg alltid in en **DO NOT include**-rad som förbjuder det som just gått fel i förra versionen.
+
 ### B5. Miljöscen (16:9)
 
 **Bifoga:**
