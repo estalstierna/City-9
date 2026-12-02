@@ -361,6 +361,7 @@
         G.unlock(s, 'union');
         G.unlock(s, 'cca');
         G.unlock(s, 'ccaflag');
+        G.unlock(s, 'cityflag');
         G.unlock(s, 'propaganda');
       },
       text: [
