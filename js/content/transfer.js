@@ -4,7 +4,9 @@
    Pass: you change division (rank, file and history kept; a new officer, partner and team).
    Fail: that division will not consider you again for 14 days. One application per day. */
 (function () {
-  const DIVS = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID'];
+  const DIVS = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
+  /* TIDE (and later CIPHER) are not on the list until the story has offered them */
+  const AVAILABLE = (s, d) => d !== 'TIDE' || !!s.flags.tide_offered;
   const BLOCK_DAYS = 14;
   const REQ = {
     UNION: () => null,
@@ -14,6 +16,7 @@
     SPEAR: (s) => (s.skills.firearms < 3 ? 'Requires Firearms 3' : s.skills.fitness < 3 ? 'Requires Conditioning 3' : null),
     VECTOR: (s) => (s.skills.medical < 2 ? 'Requires Field Medicine 2' : s.skills.fitness < 2 ? 'Requires Conditioning 2' : null),
     GRID: (s) => (s.skills.comms < 3 ? 'Requires Radio & Protocol 3' : null),
+    TIDE: (s) => (s.skills.fitness < 2 ? 'Requires Conditioning 2' : null),
   };
   const PITCH = {
     UNION: 'the street, the Stacks, the people you were sent to keep in line',
@@ -23,6 +26,7 @@
     SPEAR: 'the 404 zones, the drains, the doors nobody else opens',
     VECTOR: 'the sealed suits, the labs, the floor without a number',
     GRID: 'the conduits, the fields, every light in the city',
+    TIDE: 'the locks, the pumps, the canals and the dam crest',
   };
   const QUIZ = {
     UNION: { q: 'A citizen at a ration hatch presents a dead man’s card. What is the violation?', a: 'Theft — Level 3', w: ['Loitering — Level 1', 'Rebel conspiracy — Level 6', 'Nothing; the card is valid'] },
@@ -32,6 +36,7 @@
     SPEAR: { q: 'A voice from behind the 404 wall calls for help, the same words over and over. Doctrine?', a: 'Log it with the voice code and do not answer', w: ['Answer and go over', 'Call HELIX', 'Shoot at the wall'] },
     VECTOR: { q: 'What is the first stage of the necrotic infection called in the specimen file?', a: 'Early', w: ['Mimic', 'Bloom', 'Virome'] },
     GRID: { q: 'In the winter allocation, which gets the dam’s output first?', a: 'The Spire', w: ['The Nexus', 'The Stacks', 'The Works'] },
+    TIDE: { q: 'High water, three gates, one must open. What does TIDE doctrine say you do first?', a: 'Warn the district behind the gate', w: ['Open the nearest gate', 'Wait for GRID to decide', 'Close all three'] },
   };
   const PRAC = {
     UNION: { type: 'crowd', opts: (s) => G.crowdOpts(s, { block: 'plaza', title: 'UNION practical — Plaza 5', seconds: 35 }) },
@@ -41,36 +46,59 @@
     SPEAR: { type: 'breach', opts: { title: 'SPEAR practical — the kill house', doors: 5 } },
     VECTOR: { type: 'sample', opts: { title: 'VECTOR practical — sampling', target: 4 } },
     GRID: { type: 'circuit', opts: { title: 'GRID practical — field generator', seconds: 45 } },
+    TIDE: { type: 'triage', opts: { title: 'TIDE practical — the drowned cellar', count: 5, seconds: 35 } },
   };
-  const SKILL = { UNION: 'authority', JURY: 'perception', HELIX: 'medical', RAZOR: 'perception', SPEAR: 'firearms', VECTOR: 'medical', GRID: 'comms' };
+  const SKILL = { UNION: 'authority', JURY: 'perception', HELIX: 'medical', RAZOR: 'perception', SPEAR: 'firearms', VECTOR: 'medical', GRID: 'comms', TIDE: 'fitness' };
   const chiefOf = (d) => {
     if (d === 'UNION') return { name: 'Granite', img: 'granite' };
     if (d === 'JURY') return { name: 'Magistrate', img: 'magistrate' };
     const c = G.DIV_CAST && G.DIV_CAST[d];
     return c ? { name: c.chief.short, img: c.chief.img } : { name: d + ' officer', img: null };
   };
+  /* Changing division mid-career costs your grade: above 01 you are reduced to 01 and your merit falls back to
+     the 01 baseline, so you earn the way up again. The way up is the usual one (boards and gates by chapter), so an
+     officer who has already passed the Academy can climb back; one who has not, cannot. */
+  const BASELINE = 130;
+  G.demoteForTransfer = (s) => {
+    if (G.rankIdx(s.rank) <= G.rankIdx('01')) return null;
+    const from = s.rank;
+    s.rank = '01';
+    s.merit = Math.min(s.merit, BASELINE);
+    s.maxhp = 100;
+    s.hp = Math.min(s.hp, s.maxhp);
+    s.flags.xfer_demoted = { from, day: s.day };
+    return from;
+  };
+  G.transferWarning = (s) => (G.rankIdx(s.rank) > G.rankIdx('01') ? `WARNING: you are ${G.RANK_NAMES[s.rank] || s.rank}. Changing division reduces you to grade 01 and your merit to ${BASELINE}. You keep your files and history, and you can earn the grades back, but the Officer Academy gate must already be behind you.` : null);
   const X = (s) => s.xfer;
   const blockedUntil = (s, d) => (s.flags['xfer_block_' + d] || 0);
 
   /* on the duty board, for grade 01 */
   G.extend('u_board', {
     choices: (list, s) => {
-      if (s.phase !== 'union' || s.rank !== '01' || !s.div || s.mem.xferDay === s.day) return list;
-      list.push({ t: '**Apply for a transfer to another division.** An exam, set by them.', tag: 'TRANSFER', tagCls: 'duty', go: 'xfer_pick' });
+      if (s.phase !== 'union' || G.rankIdx(s.rank) < G.rankIdx('03') || !s.div || s.mem.xferDay === s.day) return list;
+      const hi = G.rankIdx(s.rank) > G.rankIdx('01');
+      list.push({ t: `**Apply for a transfer to another division.** An exam, set by them.${hi ? ' You will be reduced to grade 01.' : ''}`, tag: 'TRANSFER', tagCls: hi ? 'risk' : 'duty', go: hi ? 'xfer_warn' : 'xfer_pick' });
       return list;
     },
   });
 
   const scenes = {
+    xfer_warn: {
+      title: 'Transfer application — a warning',
+      enter: (s) => G.unlock(s, 'transfer'),
+      text: (s) => [`@say ${G.superiorOf(s).name}|You are ${G.RANK_NAMES[s.rank]}. Listen carefully.`, `@sys ${G.transferWarning(s)}`, 'Nobody takes a grade with them into a new division. It is not a punishment. It is how the Authority makes sure that anyone who leaves has meant it.'],
+      choices: [{ t: 'I understand. Continue.', tag: 'REDUCED TO 01', tagCls: 'risk', go: 'xfer_pick' }, { t: 'Not today.', go: 'u_board' }],
+    },
     xfer_pick: {
       title: 'Transfer application',
       enter: (s) => G.unlock(s, 'transfer'),
       text: (s) => [
-        `@say ${G.superiorOf(s).name}|A transfer, at 01. You know what it costs. You start again with people who do not know you, and I lose a unit I trained. Which division?`,
+        `@say ${G.superiorOf(s).name}|A transfer, at ${G.short(s).split('-')[0]}. You know what it costs. You start again with people who do not know you, and I lose a unit I trained. Which division?`,
         '@sys Each division sets its own exam: a written question, a practical, and an interview. Fail, and that division will not consider you again for fourteen days.',
       ],
       choices: (s) =>
-        DIVS.filter((d) => d !== s.div)
+        DIVS.filter((d) => d !== s.div && AVAILABLE(s, d))
           .map((d) => ({
             t: `**${d}** — ${PITCH[d]}.`,
             lock: (st) => REQ[d](st) || (blockedUntil(st, d) > st.day ? `Refused — may reapply on day ${blockedUntil(st, d)}` : null),
@@ -106,6 +134,7 @@
         x.pass = x.pts >= 3;
         if (x.pass) {
           x.oldSquad = s.squad ? s.squad.members.filter((m) => m.status === 'active' || m.status === 'hurt').map((m) => m.name) : [];
+          x.demoted = G.demoteForTransfer(s);
           s.div = x.to;
           if (s.squad && s.squad.formed) {
             s.squad.members.forEach((m) => {
@@ -130,6 +159,7 @@
         const lines = [`@doc TRANSFER EXAM — ${G.short(s)} → ${x.to}\nWRITTEN: ${x.q ? 'PASS' : 'FAIL'}\nPRACTICAL: ${x.prac ? 'PASS (2)' : 'FAIL'}\nINTERVIEW: ${x.int ? 'PASS' : 'FAIL'}\nTOTAL: ${x.pts} / 4 — PASS AT 3`];
         if (x.pass) {
           lines.push(
+            x.demoted ? `@sys DEMOTION: ${G.RANK_NAMES[x.demoted]} → grade 01. Merit reduced to ${s.merit}. The grades are yours to earn again.` : null,
             `@img assets/img/uniform-${x.to.toLowerCase()}.webp|${x.to} — your new uniform`,
             `@say ${chiefOf(x.to).name}|Welcome to ${x.to}. Your armband is in the stores. Your old one goes back to ${x.from}.`,
             x.oldSquad && x.oldSquad.length ? `Your old team — ${x.oldSquad.join(', ')} — stays in ${x.from}. ${x.oldSquad[0]} shakes your hand in the locker room and does not let go for a moment too long.` : null,
@@ -155,8 +185,8 @@
   G.addCodex({
     transfer: {
       title: 'Division transfers',
-      body: `<p>A unit of grade 01 may apply to change division. The division applied to sets the exam: a written question on its doctrine, a practical in its own work, and an interview with its officer. Three of four points pass. A unit who fails is not considered by that division again for ${BLOCK_DAYS} days.</p>
-      <p>A transfer keeps the unit's grade, file and history. It does not keep their team.</p>`,
+      body: `<p>A unit of grade 03 or above may apply to change division. Above grade 01, the transfer reduces the unit to grade 01 (and merit to a starting level); the grades can be earned again, by the usual boards and gates. The division applied to sets the exam: a written question on its doctrine, a practical in its own work, and an interview with its officer. Three of four points pass. A unit who fails is not considered by that division again for ${BLOCK_DAYS} days.</p>
+      <p>A transfer keeps the unit's file and history. It does not keep their team, and above grade 01 it does not keep the grade.</p>`,
     },
   });
   G.CODEX_GROUPS.find((g) => g.title === 'Service record').ids.push('transfer');

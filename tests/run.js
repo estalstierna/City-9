@@ -32,7 +32,7 @@ async function openGame(browser, opts) {
   });
   await page.goto(URL);
   await page.evaluate(() => (G.CHECK_DELAY = 0));
-  if (process.env.CODEX) {
+  if (!ONLY || process.env.CODEX) {
     page.on('console', (m) => { const x = m.text(); if (x.startsWith('UNLOCK ')) UNLOCKED.add(x.slice(7)); });
     await page.evaluate(() => { const u = G.unlock; G.unlock = (s, id) => { if (G.codexEntries[id] && !(s.codex || []).includes(id)) console.log('UNLOCK ' + id); return u(s, id); }; });
   }
@@ -981,6 +981,47 @@ suite('TIDE division: the offer after chapter 9, ten duties, the canal patrol', 
   return out.concat(errors);
 });
 
+suite('changing division mid-career: the warning, the demotion to 01, the way back up', async (browser) => {
+  const { page, errors } = await openGame(browser);
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  const r = await page.evaluate(() => {
+    const s = G.state();
+    Object.assign(s, { phase: 'union', rank: 'SqL', div: 'UNION', merit: 600, hp: 100 });
+    s.mem.xferDay = -1;
+    G.goto('u_board');
+    const board = [...document.querySelectorAll('#story .block.current .choice')].map((b) => b.innerText);
+    const entry = board.find((x) => /Apply for a transfer/.test(x)) || '';
+    const warns = /reduced to grade 01/.test(entry);
+    [...document.querySelectorAll('#story .block.current .choice')].find((b) => /Apply for a transfer/.test(b.innerText)).click();
+    const scene1 = G.state().scene;
+    const txt = document.querySelector('#story .block.current').innerText;
+    /* a passed exam: the result scene demotes */
+    s.xfer = { to: 'HELIX', from: 'UNION', pts: 4, q: true, prac: true, int: true };
+    G.goto('xfer_res');
+    const res = document.querySelector('#story .block.current').innerText;
+    const st = G.state();
+    const promo = G.promoFor(st);
+    return { warns, scene1, warnText: /reduces you to grade 01/.test(txt), rank: st.rank, merit: st.merit, div: st.div, demotionLine: /DEMOTION/.test(res), promoOpen: !!promo };
+  });
+  if (!r.warns || r.scene1 !== 'xfer_warn' || !r.warnText) out.push('the warning did not come first: ' + JSON.stringify(r));
+  if (r.rank !== '01' || r.merit > 140 || r.div !== 'HELIX' || !r.demotionLine) out.push('the demotion did not happen: ' + JSON.stringify(r));
+  if (r.merit >= 190) out.push('merit should be back below the 01 board threshold (190): ' + JSON.stringify(r));
+  /* below SqL nothing is lost at 01, and at 03 there is no warning */
+  const lo = await page.evaluate(() => {
+    const s = G.state();
+    Object.assign(s, { rank: '03', div: 'UNION', merit: 90 });
+    s.mem.xferDay = -1;
+    G.goto('u_board');
+    const e = [...document.querySelectorAll('#story .block.current .choice')].map((b) => b.innerText).find((x) => /Apply for a transfer/.test(x)) || '';
+    s.xfer = { to: 'JURY', from: 'UNION', pts: 4, q: true, prac: true, int: true };
+    G.goto('xfer_res');
+    return { has: !!e, warns: /reduced/.test(e), rank: G.state().rank, merit: G.state().merit };
+  });
+  if (!lo.has || lo.warns || lo.rank !== '03' || lo.merit < 90) out.push('a low grade should transfer without a penalty: ' + JSON.stringify(lo));
+  return out.concat(errors);
+});
+
 suite('division transfer exam at grade 01', async (browser) => {
   const { page, errors } = await openGame(browser);
   const out = [];
@@ -1677,12 +1718,16 @@ suite('saves: autosave, export and import round-trip', async (browser) => {
     } else log(`✓ ${s.name} (${secs}s)`);
   }
   await browser.close();
-  if (process.env.CODEX) {
+  if (!ONLY) {
+    /* every codex entry must be reachable: unlocked at least once somewhere in the whole run */
     const pg = await (await chromium.launch()).newPage();
     await pg.goto(URL);
     const all = await pg.evaluate(() => Object.keys(G.codexEntries));
-    log('\nCODEX coverage: ' + [...UNLOCKED].filter((x) => all.includes(x)).length + ' of ' + all.length + ' unlocked in random play');
-    log('never unlocked: ' + JSON.stringify(all.filter((x) => !UNLOCKED.has(x))));
+    const never = all.filter((x) => !UNLOCKED.has(x));
+    if (never.length) {
+      failed++;
+      log(`✗ codex: ${never.length} entr${never.length === 1 ? 'y' : 'ies'} never unlocked in random play: ${never.join(', ')}`);
+    } else log(`✓ codex: all ${all.length} entries unlock somewhere in play`);
   }
   log(failed ? `\n${failed} suite(s) failed` : '\nall suites passed');
   process.exit(failed ? 1 : 0);

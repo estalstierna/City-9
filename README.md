@@ -346,3 +346,6 @@ G.addScenes({
 - **Before pushing:** `npm test`.
 
 *Half-Life is a trademark of Valve Corporation. This is a non-commercial fan work with original writing and characters; it contains no assets from the games.*
+
+**Changing division mid-career** (`js/content/transfer.js`): the transfer application is open from grade 03 and up (it was grade 01 only). Above grade 01 a warning scene comes first: you are **reduced to grade 01** and your merit falls back to the 01 level (about 130), your health cap to 100; files and history stay. The way back up is the usual one (boards and gates by chapter), so an officer who has passed the Officer Academy chapter can climb again. TIDE appears in the list only after the story has offered it. The TIDE offer after Chapter 9 carries the same warning.
+**Codex coverage test:** the full test run fails if any codex entry is never unlocked in random play, so an entry with no way in can no longer ship.
