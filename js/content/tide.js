@@ -2,8 +2,7 @@
    division that works on the water: its signature duty is the canal patrol on the D3 map, with
    its own incidents (sluice, drift). Unlocked by the story, not by the exam: after Chapter 9 (the
    drowned basements) Vigil offers a transfer. Ten duties of its own, a codex entry, a cast.
-   Emblem: an anchor over three waves, river blue-green #1F4E5F. Unit portraits fall back to the
-   generic ones until TIDE has its own (G.unitImg). */
+   Emblem: an anchor over three waves, river blue-green #1F4E5F. Unit portraits: unit-tide-04 / -ofc. */
 (function () {
   const pick = G.pick;
   const sup = (s) => G.superiorOf(s).name;
@@ -13,11 +12,11 @@
   /* ================================================================ CAST */
   G.DIV_CAST = G.DIV_CAST || {};
   G.DIV_CAST.TIDE = {
-    chief: { key: 'sluice', short: 'Sluice', img: 'unit-union-ofc', cap: 'CCA.C9.D3-TIDE-OfC-52470 — "Sluice"' },
+    chief: { key: 'sluice', short: 'Sluice', img: 'unit-tide-ofc', cap: 'CCA.C9.D3-TIDE-OfC-52470 — "Sluice"' },
     partner: { key: 'skiff', short: 'Skiff', squadName: '"Skiff"', rank: '04', trait: 'steady', bio: 'Your TIDE partner. Has never once been seasick and does not understand people who are.' },
   };
-  P('sluice', '"Sluice"', 'TIDE OfC · the locks', 'unit-union-ofc');
-  P('skiff', '"Skiff"', 'TIDE 04 · your partner', 'unit-union-04');
+  P('sluice', '"Sluice"', 'TIDE OfC · the locks', 'unit-tide-ofc');
+  P('skiff', '"Skiff"', 'TIDE 04 · your partner', 'unit-tide-04');
 
   /* ================================================================ THE OFFER (after Chapter 9) */
   G.beats.push({
@@ -163,7 +162,7 @@
   G.addCodex({
     tide: {
       title: 'TIDE Division',
-      body: '<img src="assets/img/emblems/tide.png" alt="TIDE emblem" loading="lazy" style="max-width:240px"><p><i>"A river is only a road that has not been told where to go."</i></p><p>TIDE keeps the city\'s water: the locks, the pump houses, the barges and ferries, the drowned basements and the spill gates of the five-arch dam. Its units wear river blue-green armbands, stained with salt, and an anchor over three waves on the sleeve. They run the skiffs on the canals of the Canal Quarter and read the depth gauge the way other units read faces. TIDE was formed in the weeks after the Canal Quarter basements flooded; most of its first recruits were already standing in the water.</p>',
+      body: '<img src="assets/img/uniform-tide.webp" alt="TIDE uniform" loading="lazy"><img src="assets/img/emblems/tide.png" alt="TIDE emblem" loading="lazy" style="max-width:240px"><p><i>"A river is only a road that has not been told where to go."</i></p><p>TIDE keeps the city\'s water: the locks, the pump houses, the barges and ferries, the drowned basements and the spill gates of the five-arch dam. Its units wear river blue-green armbands, stained with salt, and an anchor over three waves on the sleeve. They run the skiffs on the canals of the Canal Quarter and read the depth gauge the way other units read faces. TIDE was formed in the weeks after the Canal Quarter basements flooded; most of its first recruits were already standing in the water.</p>',
     },
   });
   const grp = G.CODEX_GROUPS.find((x) => x.title === 'Divisions');

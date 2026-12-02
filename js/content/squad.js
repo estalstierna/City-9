@@ -74,7 +74,7 @@
   };
 
   /* assigned units wear their division's generic portrait: enlisted (05–01) or officer (OfC+). VEIL has none. */
-  const UNIT_DIVS = ['union', 'helix', 'jury', 'razor', 'spear', 'vector', 'grid'];
+  const UNIT_DIVS = ['union', 'helix', 'jury', 'razor', 'spear', 'vector', 'grid', 'tide', 'cipher'];
   const unitImg = (s, m) => {
     const d = (s.div || 'UNION').toLowerCase();
     const div = UNIT_DIVS.includes(d) ? d : 'union';
