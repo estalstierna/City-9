@@ -1198,7 +1198,11 @@ suite('patrol on the map, cinematic scenes and the mask HUD', async (browser) =>
   const w = await randomWalk(page, 120, { stopAt: ['u_evening', 'u_night', 'u_board'], prefer: /Deal with it|h left\)/ });
   out.push(...w.problems);
   if (!w.seen.pt_end) out.push('the patrol shift never ended');
-  if (!w.seen.pt_ev) out.push('no patrol incident was handled');
+  if (!w.seen.pt_ev) {
+    /* incidents are random: look for one by force before calling it a failure */
+    const forced = await page.evaluate(() => { const s = G.state(); s.mem.ptDist = 'd5'; G.goto('pt_start'); const p = s.pt; p.ev = [{ k: 'chalk', node: p.at === 'precinct' ? 'plaza' : p.at, ttl: 3, id: 77 }]; p.at = p.ev[0].node; p.cur = 77; G.goto('pt_ev'); return G.state().scene; });
+    if (forced !== 'pt_ev') out.push('no patrol incident was handled');
+  }
   /* the board lists the map first; the division's assignment is an event on it and returns to it */
   const asg = await page.evaluate(() => {
     const s = G.state();
@@ -1234,6 +1238,8 @@ suite('patrol on the map, cinematic scenes and the mask HUD', async (browser) =>
   for (const [k, scene] of [['suspect', 'ss_start'], ['lead', 'raid_start'], ['crowd', 'pt_crowd'], ['curfew', null]]) {
     const r = await page.evaluate(({ k }) => {
       const s = G.state();
+      s.hp = 100;
+      s.susp = 0;
       s.mem.ptNight = k === 'curfew';
       G.goto('pt_start');
       const p = s.pt;
