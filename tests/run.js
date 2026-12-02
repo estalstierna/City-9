@@ -19,6 +19,7 @@ function suite(name, fn) {
 }
 
 /* -------------------------------------------------------------- helpers */
+const UNLOCKED = new Set();
 async function openGame(browser, opts) {
   const page = await browser.newPage(opts || {});
   const errors = [];
@@ -31,6 +32,10 @@ async function openGame(browser, opts) {
   });
   await page.goto(URL);
   await page.evaluate(() => (G.CHECK_DELAY = 0));
+  if (process.env.CODEX) {
+    page.on('console', (m) => { const x = m.text(); if (x.startsWith('UNLOCK ')) UNLOCKED.add(x.slice(7)); });
+    await page.evaluate(() => { const u = G.unlock; G.unlock = (s, id) => { if (G.codexEntries[id] && !(s.codex || []).includes(id)) console.log('UNLOCK ' + id); return u(s, id); }; });
+  }
   return { page, errors };
 }
 
@@ -1672,6 +1677,13 @@ suite('saves: autosave, export and import round-trip', async (browser) => {
     } else log(`✓ ${s.name} (${secs}s)`);
   }
   await browser.close();
+  if (process.env.CODEX) {
+    const pg = await (await chromium.launch()).newPage();
+    await pg.goto(URL);
+    const all = await pg.evaluate(() => Object.keys(G.codexEntries));
+    log('\nCODEX coverage: ' + [...UNLOCKED].filter((x) => all.includes(x)).length + ' of ' + all.length + ' unlocked in random play');
+    log('never unlocked: ' + JSON.stringify(all.filter((x) => !UNLOCKED.has(x))));
+  }
   log(failed ? `\n${failed} suite(s) failed` : '\nall suites passed');
   process.exit(failed ? 1 : 0);
 })();
