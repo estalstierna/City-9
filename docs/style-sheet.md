@@ -2570,6 +2570,9 @@ Ordning: **TIDE först** (karta över kanaler och slussar, passar kapitel 9), **
 
 | Bild | Fil i spelet | Bifoga i ordning |
 |---|---|---|
-| Emblem och armband för båda, på EN bild (2 x 2: emblemen överst, varje band under sitt emblem) | `emblems-tide-cipher.jpg` (klipps sedan till `emblems/tide.png`, `emblems/cipher.png`, `ref/armband-tide.jpg`, `ref/armband-cipher.jpg`) | 1 emblems (bara ramen) · 2 armbands (bara UNION-bandet) · 3 ref/02-armband · 4 master-a (sist) |
+| Emblem för båda (en bred remsa, som VECTOR/GRID/VEIL-arket) | `emblems-tide-cipher.jpg` (klipps till `emblems/tide.png`, `emblems/cipher.png`) | 1 emblems-new (bara ramen, aldrig glyferna) |
+| Armband för båda (platt ovanifrån + buret på ärmen, som `armbands-new.jpg`) | `armbands-tide-cipher.jpg` (klipps till `ref/armband-tide.jpg`, `ref/armband-cipher.jpg`) | 1 armbands-new (layout och tyg, aldrig glyfer eller färger) · 2 emblems-tide-cipher |
+
+**Rättat 2026-12-02:** två bilder (en med båda emblemen, en med båda banden), inte en kombinerad 2 x 2 eller fyra separata. Arken följer `emblems-new.jpg` och `armbands-new.jpg`. Armbanden använder "C9:D5" (referensens "C9:D1" är High Command-distriktet).
 
 Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C9:D5" i mitten, ramen kopieras exakt från `emblems.jpg`, bara glyfen byts. CIPHER-bandets text är mörk (bandet är ljust). Hela promptarna finns i chatten.
