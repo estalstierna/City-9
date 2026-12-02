@@ -1,6 +1,6 @@
 /* Service worker: makes the game installable and playable offline.
    VERSION is a hash of the cached files: run python3 tools/bump-sw.py after changing code (the tests check it). */
-const VERSION = 'c9-ce5f7a56f5';
+const VERSION = 'c9-90546575c6';
 const MEDIA = 'c9-media-3'; /* images and fonts, for offline play only (bumped: older caches held replaced art) */
 const SHELL = [
   './',
@@ -56,6 +56,7 @@ const SHELL = [
   './js/content/chapter13.js',
   './js/content/chapter14.js',
   './js/content/worldart.js',
+  './js/content/tide.js',
   './js/content/patrol.js',
   './js/content/onboarding.js',
   './js/content/arcs.js',

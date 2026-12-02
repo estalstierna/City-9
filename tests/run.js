@@ -272,7 +272,7 @@ suite('static: every division has ten duties of its own', async (browser) => {
   const { page, errors } = await openGame(browser);
   const out = await page.evaluate(() => {
     const res = [];
-    for (const div of ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID']) {
+    for (const div of ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE']) {
       const s = G.fresh();
       Object.assign(s, { div, rank: 'OfC', phase: 'union', day: 30, c2: { stage: 3 }, c3: { stage: 2, done: false } });
       const own = Object.keys(G.duties).filter((k) => !['raid', 'owsweep'].includes(k) && G.duties[k].if && G.duties[k].if(s));
@@ -593,7 +593,7 @@ suite('chapter 9 for every division (Drowned Basements, outbreak command)', asyn
 });
 
 suite('chapter 10 for every division (The Coast Road, sector map)', async (browser) => {
-  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID'];
+  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
   const { out, page } = await chapterSuite(browser, {
     n: 10,
     steps: QUICK ? 1600 : 2200,
@@ -619,7 +619,7 @@ suite('chapter 10 for every division (The Coast Road, sector map)', async (brows
 });
 
 suite('chapter 11 for every division (The Siege, service record)', async (browser) => {
-  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID'];
+  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
   const { out, page } = await chapterSuite(browser, {
     n: 11,
     steps: QUICK ? 900 : 1300,
@@ -642,7 +642,7 @@ suite('chapter 11 for every division (The Siege, service record)', async (browse
 });
 
 suite('chapter 12 for every division (Nova Prospekt, inspection and uprising)', async (browser) => {
-  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID'];
+  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
   const { out, page } = await chapterSuite(browser, {
     n: 12,
     steps: QUICK ? 500 : 700,
@@ -763,7 +763,7 @@ suite('checkpoint duty (always on the board, cards, lookups, questions, frisks)'
 });
 
 suite('chapter 13 for every division (The Hearing: direction finding, raid, trial)', async (browser) => {
-  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID'];
+  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
   const { out, page } = await chapterSuite(browser, {
     n: 13,
     steps: QUICK ? 400 : 600,
@@ -884,7 +884,7 @@ suite('checkpoint events: orders, rush, blockade, known faces', async (browser) 
 });
 
 suite('chapter 14 for every division (The Northbound, the train in cross-section, the tunnel)', async (browser) => {
-  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID'];
+  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
   const { out, page } = await chapterSuite(browser, {
     n: 14,
     steps: QUICK ? 400 : 600,
@@ -937,6 +937,42 @@ suite('the train map and the uncoupling minigame', async (browser) => {
     setTimeout(() => res({ timeout: true }), 12000);
   }));
   if (u.timeout || !u.d || u.d.hits < 2) out.push('uncoupling: ' + JSON.stringify(u));
+  return out.concat(errors);
+});
+
+suite('TIDE division: the offer after chapter 9, ten duties, the canal patrol', async (browser) => {
+  const { page, errors } = await openGame(browser);
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  const o = await page.evaluate(() => {
+    const s = G.state();
+    Object.assign(s, { phase: 'union', rank: 'SqL', div: 'UNION', day: 200 });
+    s.c9 = { done: true, endDay: 190 };
+    const beat = G.beats.find((b) => b.id === 'tide_offer');
+    const due = !!(beat && beat.when(s));
+    G.goto('tide_offer');
+    const join = [...document.querySelectorAll('#story .block.current .choice')].find((b) => /Transfer to TIDE/.test(b.innerText));
+    join && join.click();
+    const after = { div: G.state().div, scene: G.state().scene, rel: G.state().rel.sluice !== undefined && G.state().rel.skiff !== undefined };
+    const own = Object.keys(G.duties).filter((k) => G.duties[k].if && G.duties[k].if(G.state()) && !['raid', 'owsweep'].includes(k));
+    return { due, after, own: own.length };
+  });
+  if (!o.due) out.push('the TIDE offer should be due after chapter 9: ' + JSON.stringify(o));
+  if (o.after.div !== 'TIDE' || !o.after.rel) out.push('joining TIDE: ' + JSON.stringify(o.after));
+  if (o.own < 10) out.push('TIDE has ' + o.own + ' duties of its own');
+  /* every duty plays through to the end of the shift without a dead end */
+  for (const k of ['tlock', 'tdredge', 'tgate', 'tbarge', 'tpump', 'tferry', 'tcellar', 'tdam', 'tfog']) {
+    await page.evaluate((k) => { const s = G.state(); G.goto(s.duty ? G.duties[k].first : 'u_board'); }, k);
+    const w = await randomWalk(page, 14, { stopAt: ['u_evening', 'u_night', 'u_board'] });
+    out.push(...w.problems.map((x) => k + ': ' + x));
+  }
+  /* the canal patrol on the D3 map shows TIDE's own incidents */
+  const pat = await page.evaluate(() => {
+    const s = G.state();
+    const hasSluice = (() => { for (let i = 0; i < 120; i++) { s.mem.ptDist = 'd3'; G.goto('pt_start'); if (G.state().pt.ev.some((e) => e.k === 'sluice' || e.k === 'drift')) return true; } return false; })();
+    return { d: G.state().pt.d, hasSluice };
+  });
+  if (pat.d !== 'd3' || !pat.hasSluice) out.push('the canal patrol never showed a TIDE incident: ' + JSON.stringify(pat));
   return out.concat(errors);
 });
 

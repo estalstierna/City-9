@@ -123,7 +123,7 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
     ] },
   });
   /* the division's work comes to you: an assignment from today's board, at a place that fits it */
-  const DIV_NODE = { UNION: 'plaza', HELIX: 'precinct', JURY: 'precinct', RAZOR: 'bridge', SPEAR: 'gate', VECTOR: 's9', GRID: 'bazaar' };
+  const DIV_NODE = { UNION: 'plaza', HELIX: 'precinct', JURY: 'precinct', RAZOR: 'bridge', SPEAR: 'gate', VECTOR: 's9', GRID: 'bazaar', TIDE: 'gate' };
   const offered = (s) => (s.duty.offers || []).filter((k) => G.duties[k] && k !== 'patrol');
   EVENTS.assign = {
     at: ['plaza', 'precinct', 'bridge', 'gate', 's9', 'bazaar'], ttl: 5, icon: '✎', name: 'An assignment', manual: true,
@@ -162,6 +162,17 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
       { t: 'Log a meter fault and move on.', tag: 'MERCY', cls: 'mercy', out: ['GRID recalibrates it by morning. The tap, wherever it is, keeps drawing.', { cons: 2 }, [0, 0]] },
     ] },
   });
+  /* TIDE's own incidents on the canal map (D3) */
+  Object.assign(EVENTS, {
+    sluice: { d: 'd3', div: 'TIDE', at: ['lock3'], ttl: 3, icon: '≈', name: 'The lock is leaking', text: 'Lock 3 has started to weep at the seams and the depth gauge is climbing. A barge is queued below it, and the cellars of the Canal Houses are on the low side.', opts: [
+      { t: 'Close the lock and take the barge’s complaints.', check: ['fitness', 5], ok: ['The gate shudders home. The barge swears, the Canal Houses stay dry.', { merit: 3, xp: { fitness: 1 } }, [0, 0]], bad: ['The gate sticks half-shut and a hand-width of water goes through. Some cellars get their feet wet.', { hp: -2 }, [0, 0]] },
+      { t: 'Let the barge through, then close it.', tag: 'MERCY', cls: 'mercy', out: ['The barge squeezes through with a hand to spare. The lock shuts a minute after. Two cellars take water.', { cons: 2, merit: -1 }, [0, 0]] },
+    ] },
+    drift: { d: 'd3', div: 'TIDE', at: ['lowbridge'], ttl: 2, icon: '▭', name: 'Drift under the Low Bridge', text: 'A raft of planks, a bicycle and a coat has jammed under the Low Bridge. The coat has someone in it, or did.', opts: [
+      { t: 'Pull it out and log it.', tag: 'BY THE BOOK', cls: 'loyal', out: ['A man in his fifties, no card. JURY gets a file with no name in it.', { merit: 2, cons: -1 }, [0, 0]] },
+      { t: 'Cut the planks loose and let the coat go on.', out: ['It floats on towards the Works. You do not look.', { cons: -2 }, [0, 0]] },
+    ] },
+  });
   const EK = Object.keys(EVENTS);
   /* where an event can happen in the district being walked: District 5 uses its own list, the others by node kind */
   const D5K = (k) => d5n[k].kinds[0];
@@ -176,7 +187,7 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
 
   const spawn = (s) => {
     const p = P(s);
-    const pool = EK.filter((k) => !EVENTS[k].manual && atFor(k).length && !!EVENTS[k].night === !!p.night && (!EVENTS[k].when || EVENTS[k].when(s)));
+    const pool = EK.filter((k) => !EVENTS[k].manual && (!EVENTS[k].div || EVENTS[k].div === s.div) && atFor(k).length && !!EVENTS[k].night === !!p.night && (!EVENTS[k].when || EVENTS[k].when(s)));
     const k = pick(pool);
     const free = atFor(k).filter((n) => !p.ev.some((e) => e.node === n));
     if (!free.length) return;
@@ -189,7 +200,7 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
     const left = offered(s).filter((k) => !(p.takenKeys || []).includes(k));
     if (!left.length) return;
     const key = pick(left);
-    const home = DIV_NODE[s.div || 'UNION'];
+    const home = DIV_NODE[s.div || 'UNION'] || 'plaza';
     const homeKind = d5n[home].kinds[0];
     const spots = NK.filter((n) => !p.ev.some((e) => e.node === n));
     const homes = spots.filter((n) => NODES[n].kinds.includes(homeKind));
