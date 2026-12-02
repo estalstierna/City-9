@@ -324,6 +324,7 @@
       title: 'Checkpoint duty',
       enter: (s) => {
         G.unlock(s, 'checkpoint');
+        G.unlock(s, 'citizendocs');
         s.time = 'Day';
         s.duty.current = 'checkpoint';
       },

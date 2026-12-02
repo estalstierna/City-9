@@ -360,6 +360,8 @@
       enter: (s) => {
         G.unlock(s, 'union');
         G.unlock(s, 'cca');
+        G.unlock(s, 'ccaflag');
+        G.unlock(s, 'propaganda');
       },
       text: [
         '@img assets/img/env/e04-nexus.webp|The Nexus, District 1',

@@ -22,6 +22,10 @@
       title: 'The Sector hall',
       body: '<img src="assets/img/env/e65-spire-hall.webp" alt="High Command operations hall in the Spire" loading="lazy"><p>In the Spire, above the Nexus and the dam, there is a hall of black graphite and gold where the High Command meets round a table with the city laid out on it in cyan lines. Three red markers, always. Few units have seen it. Fewer have been asked to sit down.</p>',
     },
+    ccaflag: {
+      title: 'The Civil Authority: flag and mark',
+      body: '<img src="assets/img/cca-identity.webp" alt="The Civil Authority: flag, banner, mark and slogans" loading="lazy"><p>The flag of the Civil Authority is a black field with a thin gold border, rays of gold and off-white radiating from a point near the foot, the gold <b>Union mark</b> in the middle (a downward chevron with an open ring above its centre) and the stencilled letters <b>C.C.A.</b> beneath. It hangs from street poles, over government doors and on the walls of every precinct. The mark appears alone on stamps, plaques, pins and notice boards. It is never shown with a lambda, and nothing else is ever shown with it.</p>',
+    },
     labour: {
       title: 'Labour Units (ULU)',
       body: '<img src="assets/img/ulu-sheet.webp" alt="Union Labour Unit, ULU" loading="lazy"><p>Not every citizen who disappears goes to a cell. Some go to the Union’s converted-labour wards and come out as <b>ULUs</b>: thin, grey, stooped, sexless, with the face shut down, the forearms replaced by pneumatic clamps and a cargo frame bolted to the spine. A steel collar carries the number. They carry, haul and fasten, slowly, until they stop. They do not speak, resist or look at anything. They are still, unmistakably, people. Units are told not to touch them.</p>',
@@ -34,5 +38,5 @@
   const g = (t) => G.CODEX_GROUPS.find((x) => x.title === t);
   g('City 9').ids.push('propaganda', 'citizendocs', 'broadcast');
   g('The Universal Union').ids.push('maskview', 'labour', 'walker');
-  g('Civil Protection').ids.push('sectorhall');
+  g('Civil Protection').ids.push('sectorhall', 'ccaflag');
 })();

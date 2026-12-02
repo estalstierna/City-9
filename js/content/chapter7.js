@@ -125,6 +125,7 @@
       checkpoint: true,
       title: 'Sunday, 21:00 — the screens go dark',
       enter: (s) => {
+        G.unlock(s, 'broadcast');
         s.time = 'Night';
       },
       text: (s) => [
