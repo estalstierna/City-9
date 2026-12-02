@@ -43,7 +43,7 @@ G.addCodex({
     title: 'Combine Civil Authority',
     body: `<img src="assets/img/master-a.webp" alt="Visual identity of the Civil Authority" loading="lazy"><img src="assets/img/flag-cca.webp" alt="CCA flag" loading="lazy"><p>The primary branch of the Universal Union alongside the Overwatch Executive Branch. The CCA acts as the local authority of each city, keeping the peace and standing on the front line against rebellion. Its units patrol the streets, staff checkpoints, distribute rations and punish rule-breaking citizens.</p>
     <img src="assets/img/helmet.webp" alt="Protection Unit helmet" loading="lazy">
-    <p>Units are masked in public and addressed by designation, never by name. Every unit's full designation is stencilled in small off-white letters on the left shoulder panel, directly above the division armband. Service grants better rations, private quarters and the privilege of being feared.</p>`,
+    <p>Units are masked in public and addressed by designation, never by name. Every unit's full designation is stencilled in small off-white letters on a sewn charcoal patch on the left upper arm, directly above the division armband. Service grants better rations, private quarters and the privilege of being feared.</p>`,
   },
   designation: {
     title: 'Reading a designation',
@@ -110,15 +110,15 @@ G.addCodex({
   },
   uniforms: {
     title: 'Uniform reference — all divisions',
-    body: `<p>Standard issue for every division shares the same helmet, jacket, vest and duty belts. The division shows in the armband, the crest stripe and the kit.</p>
+    body: `<p>Standard issue for every division shares the same helmet, jacket, vest and duty belts. The division shows in the armband, the emblem on the right sleeve and the kit. A crest stripe on the helmet belongs to officers only. Each sheet below shows a grade 03 unit (OA: a Field Officer), with the armband, the designation patch, the emblem and the equipment the division carries.</p>
     <p><b>UNION</b> — patrol.</p><img src="assets/img/uniform-union.webp" alt="UNION uniform" loading="lazy">
     <p><b>HELIX</b> — field medic.</p><img src="assets/img/uniform-helix.webp" alt="HELIX uniform" loading="lazy">
     <p><b>JURY</b> — detention & interrogation.</p><img src="assets/img/uniform-jury.webp" alt="JURY uniform" loading="lazy">
     <p><b>RAZOR</b> — hardpoint & VIP protection.</p><img src="assets/img/uniform-razor.webp" alt="RAZOR uniform" loading="lazy">
     <p><b>SPEAR</b> — 404 zone assault.</p><img src="assets/img/uniform-spear.webp" alt="SPEAR uniform" loading="lazy">
-    <p><b>OA</b> — Officer Academy command uniform.</p><img src="assets/img/uniform-oa.webp" alt="OA uniform" loading="lazy">
-    <p><b>VECTOR</b> — containment specialist.</p><img src="assets/img/uniform-vector.webp" alt="VECTOR uniform" loading="lazy">
-    <p><b>GRID</b> — field engineer.</p><img src="assets/img/uniform-grid.webp" alt="GRID uniform" loading="lazy">`,
+    <p><b>OA</b> — Officer Academy: the only division in a long double-breasted greatcoat, with a violet-striped helmet.</p><img src="assets/img/uniform-oa.webp" alt="OA uniform" loading="lazy">
+    <p><b>VECTOR</b> — containment: a sealed rubberised suit over the uniform, twin jaw filters.</p><img src="assets/img/uniform-vector.webp" alt="VECTOR uniform" loading="lazy">
+    <p><b>GRID</b> — infrastructure: welding visor, copper bands, a power cell on the back.</p><img src="assets/img/uniform-grid.webp" alt="GRID uniform" loading="lazy">`,
   },
   overwatch: {
     title: 'Overwatch',
