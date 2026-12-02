@@ -463,7 +463,8 @@
   G.addCodex({
     lambda: {
       title: 'The Lambda Resistance',
-      body: `<img src="assets/img/lambda-sheet.webp" alt="The Lambda Resistance" loading="lazy"><p>Outside the cities the resistance is not a scatter of cells. It is an army of the dispossessed: refugees, deserters, mill workers, medics, people who walked out of a city one night and did not stop. They wear civilian clothes under padded vests and scavenged webbing, and over the heart a lambda painted by hand, white on whatever cloth they had.</p>
+      body: `<img src="assets/img/lambda-sheet.webp" alt="The Lambda Resistance" loading="lazy"><img src="assets/img/gear-lambda.webp" alt="Resistance field kit" loading="lazy"><p>Outside the cities the resistance is not a scatter of cells. It is an army of the dispossessed: refugees, deserters, mill workers, medics, people who walked out of a city one night and did not stop. They wear civilian clothes under padded vests and scavenged webbing, and over the heart a lambda painted by hand, white on whatever cloth they had.</p>
+      <p>Their kit is homemade and stolen in equal parts: a padded vest with a hand-painted lambda over the heart, a satchel, a plain white band for the medics (never a cross), chalk, a map folded in four, wire cutters, a Civil Protection radio with its label scratched off, a hand-crank receiver, a bundle of leaflets, a cut-off armband and a pistol wrapped in an oily rag.</p>
       <p>Inside City 9 the canal cells sew the lambda inside the collar. On the coast road nobody hides it.</p>
       <p>Union broadcasts refer to the individual sought since City 17 as Anticitizen One. Lambda fighters use a name. Units are reminded that the Union has issued a designation, and that designations are what the Union uses.</p>`,
     },

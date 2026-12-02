@@ -26,6 +26,7 @@ G.addCodex({
     <img src="assets/img/citizen-cwu.webp" alt="Civil Workers' Union" loading="lazy">
     <p><b>Civil Workers' Union (CWU)</b> members run the ration terminals, the licensed shops and the maintenance crews. Over the citizen jacket they wear an ochre work jacket with a reflective band and a union badge; their ID label carries an ochre stripe marked <b>CWU</b>. They eat better, are exempt from food and medical contraband rules, and are trusted by nobody — not by the Union, and not by their neighbours.</p>
     <img src="assets/img/cwu-sheet.webp" alt="CWU hierarchy and branches" loading="lazy">
+    <img src="assets/img/gear-cwu.webp" alt="CWU works kit" loading="lazy">
     <p><b>CWU grades</b> are worn as chevrons on the union badge: a <b>Worker</b> has none; a <b>Crew Lead</b> one bronze chevron; a <b>Supervisor</b> one gold chevron and a peaked cap; a <b>District Overseer</b> two gold chevrons and a long ochre coat; the city's <b>CWU Director</b> a gold badge in a laurel wreath and the Administration's slate coat, answering to the City Administrator. A small pictogram on the badge shows the branch: <b>Ration</b>, <b>Repair</b>, <b>Care</b>, <b>Trade</b> or <b>Sanitation</b>.</p>`,
   },
   spire: {
@@ -130,6 +131,7 @@ G.addCodex({
     <p>Overwatch wears no cloth. Its markings are painted on armour: a hexagon cut by a glowing visor slit — cyan for infantry, red for elites, gold for command. Rank is counted in chevrons on the shoulder plate. Civil Protection units learn to read them from across a street, and to step aside.</p>
     <img src="assets/img/vehicle-ota.webp" alt="Overwatch assault transport" loading="lazy">
     <p>Overwatch moves in its own vehicles. The <b>OTA-T assault transport</b> is a Civil Protection PT-V hull rebuilt by the Union: composite armour grown over the old steel, a single visor slit across the cab, a remote pulse turret, six soldiers on a rear ramp. When one parks outside a precinct, the precinct is no longer in charge.</p>
+    <img src="assets/img/gear-overwatch.webp" alt="Overwatch kit: rifles, cells, grenades, issue plates" loading="lazy"><p>Overwatch kit is issued by the garrison armoury and laid out the same way every time: the <b>OSIAR</b> rifle with its cyan (infantry) or red (elite) energy window, a pulse sidearm, energy cells in a belt carrier, pulse grenades, a field radio and the helmet. Elite units carry the red variants and a chevron pauldron. Every plate carries the hexagon and a number.</p>
     <p>The sky belongs to <b>Airwatch</b>, the airborne branch of the OTA: scanner drones, transports and gunships.</p>
     <p>OSI recruitment is classified. Units who ask about it tend to be transferred somewhere quiet.</p>`,
   },
@@ -385,7 +387,7 @@ G.addCodex({
   vehicles: {
     title: 'Civil Protection vehicles',
     body: `<img src="assets/img/vehicle-ptv.webp" alt="PT-V protection team vehicle" loading="lazy">
-    <img src="assets/img/vehicle-arv6.webp" alt="ARV-6 riot transport" loading="lazy"><p>The <b>ARV-6</b> riot transport is the heavier vehicle: a boxy six-wheeled hull with gun-ports, a roof lamp and four smoke tubes, eight benches and restraint rings in the back. A precinct has one, and a precinct borrows it when a crowd is expected.</p>
+    <img src="assets/img/vehicle-arv6.webp" alt="ARV-6 riot transport" loading="lazy"><p>On the water, TIDE runs the <b>TS-3 canal skiff</b>, a flat-bottomed steel boat for the locks and canals of D3 with a hinged bow ramp and a swivel searchlight.</p><img src="assets/img/vehicle-tide.webp" alt="TS-3 canal skiff" loading="lazy"><p>The <b>ARV-6</b> riot transport is the heavier vehicle: a boxy six-wheeled hull with gun-ports, a roof lamp and four smoke tubes, eight benches and restraint rings in the back. A precinct has one, and a precinct borrows it when a crowd is expected.</p>
     <p>The <b>PT-V</b> — Protection Team, Vehicle — is the workhorse of every precinct: a six-wheeled armoured transport built from flat welded steel on a pre-war truck chassis, with a crowd ram on the nose, vision slits instead of windows, a roof cupola with a mounted gun and searchlight, and a scanner mast that reads every biosignal and label in the street it drives down.</p>
     <table>
       <tr><td>Crew</td><td>Driver, gunner in the cupola, and a protection team of up to eight on the rear benches.</td></tr>
