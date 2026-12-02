@@ -2595,3 +2595,17 @@ Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C
 Märken (distrikt D5 på både band och märke, som armbandsbilderna): `TIDE-03-47315`, `CIPHER-03-29864`; porträtt `TIDE-04-41258`, `TIDE-OfC-52470` (D3), `CIPHER-04-36907`, `CIPHER-OfC-60413`. **TIDE:** vattenhatt-detaljer (gul-svart uppblåsbar krage, höga gummivadare, oljeskinnsyoke, kastlina, båtshake, djupmätare, vattentät lampa); etiketter BOAT HOOK, THROW-LINE, DEPTH GAUGE, LAMP, CP-9, COLLAR. **CIPHER:** headsetkopp på BÅDA öronen, piskantenn och liten röd REC-lampa (undantag från "ett hörselskydd på vänster öra"), radioryggsäck, handledshandset, kodbok, röd penna; etiketter RADIO PACK, HANDSET, CODE BOOK, RED PEN, CP-9, CABLE. Sluice = unit-tide-ofc, Skiff = unit-tide-04 i spelet. Hela promptarna finns i chatten (2026-12-02).
 
 **Klara (2026-12-02):** `uniform-tide.jpg`, `uniform-cipher.jpg`, `portraits/unit-tide-04`, `unit-tide-ofc`, `unit-cipher-04`, `unit-cipher-ofc` (+ miniatyrer) inlagda. TIDE-spelets Sluice och Skiff, samt TIDE-enheter i lag, använder `unit-tide-*`; `unit-cipher-*` ligger redo för CIPHER-bygget. Kontrollerat: märkena läser rätt (TIDE-03-47315, CIPHER-03-29864, TIDE-04-41258, TIDE-OfC-52470, CIPHER-04-36907, CIPHER-OfC-60413), CIPHER har headsetkopp på båda öronen, piskantenn och röd REC-lampa; officerernas crest stripe i divisionsfärg, 04-enheterna utan. Observation: TIDE-04-porträttet har bara hörselskydd synligt på ena sidan (korrekt, vänster öra, bilden är vinklad).
+
+## 5ar. GEARARK (uppdukad prop-layout, som `weapons-cp.jpg`)
+
+Layouten (bord uppifrån, två rader om högst sex föremål, serietagg och en etikett per föremål, palettremsa) är den enda som tagit sig förbi bildverktygets filter för vapen; genomskärningar och riktiga modellnamn blockerades. Alla gearark bifogar `weapons-cp.jpg` sist.
+
+| Ark | Fil i spelet | Bifoga i ordning | Etiketter |
+|---|---|---|---|
+| Overwatch (OWS grafit/cyan, OWE vit/röd; hexagon, aldrig rund) | `gear-overwatch.jpg` | 1 ota-soldier · 2 ota-elite · 3 weapons-cp | OSIAR, SIDEARM, CELLS, GRENADE, RADIO, HELMET · OSIAR-E, SIDEARM-E, CELL-E, GRENADE-E, PAULDRON · EMBLEM, ID PLATE, CASE, SHEET |
+| Motståndet (hemgjort, lambda bara på väst, flygblad, märke; inget rött kors) | `gear-lambda.jpg` | 1 lambda-sheet · 2 weapons-cp | VEST, SATCHEL, MEDIC BAND, CHALK, MAP, CUTTERS · RADIO, RECEIVER, LEAFLETS, CUT BAND, SMOKE TIN, STOLEN CP-9 |
+| TIDE, TS-3 Canal Skiff (fordonsark i B3-mallen) | `vehicle-tide.jpg` | 1 vehicle-arv6 (stil) · 2 emblems-tide-cipher · 3 uniform-tide · 4 master-a | BOAT HOOK, THROW-LINE, LIFEBUOY, PUMP, LIGHT, BELL; numret `TS-3/07` |
+| CWU (ockra, ingen emblem hittas på) | `gear-cwu.jpg` | 1 citizen-cwu · 2 weapons-cp | JACKET, GLOVES, CAP, LUNCH TIN, WRENCH, TIME CARD · CRATE, HAND TRUCK, SCALE, PUNCH, BREAD, STAMP |
+| Checkpoint (blankt kort, guldmärket V med ring på stämpel och anslagstavla) | `gear-checkpoint.jpg` | 1 env/e59-checkpoint-booth · 2 idcard-standard · 3 cca-identity · 4 weapons-cp | CARD, READER, WAND, STAMP, INK, FORM · TERMINAL, BAG TRAY, BARRIER, STOOL, CONE, NOTICE |
+
+Hela promptarna finns i chatten (2026-12-02). Kontrollera: Overwatch-emblemet sexkantigt, motståndets sjukvårdsband utan kors, TIDE-båten med emblemet exakt kopierat, checkpointkortet blankt.
