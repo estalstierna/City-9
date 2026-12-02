@@ -276,6 +276,7 @@
         G.unlock(s, 'nova');
         G.unlock(s, 'wardens');
         G.unlock(s, 'detainees');
+        G.unlock(s, 'labour');
       },
       text: (s) => [
         '@img assets/img/uniform-npg.webp|Prospekt Wardens, garrison uniform',

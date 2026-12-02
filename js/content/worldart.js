@@ -22,9 +22,17 @@
       title: 'The Sector hall',
       body: '<img src="assets/img/env/e65-spire-hall.webp" alt="High Command operations hall in the Spire" loading="lazy"><p>In the Spire, above the Nexus and the dam, there is a hall of black graphite and gold where the High Command meets round a table with the city laid out on it in cyan lines. Three red markers, always. Few units have seen it. Fewer have been asked to sit down.</p>',
     },
+    labour: {
+      title: 'Labour Units (ULU)',
+      body: '<img src="assets/img/ulu-sheet.webp" alt="Union Labour Unit, ULU" loading="lazy"><p>Not every citizen who disappears goes to a cell. Some go to the Union’s converted-labour wards and come out as <b>ULUs</b>: thin, grey, stooped, sexless, with the face shut down, the forearms replaced by pneumatic clamps and a cargo frame bolted to the spine. A steel collar carries the number. They carry, haul and fasten, slowly, until they stop. They do not speak, resist or look at anything. They are still, unmistakably, people. Units are told not to touch them.</p>',
+    },
+    walker: {
+      title: 'The Walker (UW-4)',
+      body: '<img src="assets/img/walker-sheet.webp" alt="The Union UW-4 Walker" loading="lazy"><p>Nine metres at the shoulder, four long jointed legs wrapped in tendon-cable, a pale riveted carapace and a ribbed neck ending in a single cyan lens: the <b>UW-4 Walker</b> is built as much as bred. A pulse cannon hangs under the belly. It walks slowly and never runs, and it is only ever sent where the Union has decided that a city does not need an argument. Citizens say it does not make a sound until it is already above you.</p>',
+    },
   });
   const g = (t) => G.CODEX_GROUPS.find((x) => x.title === t);
   g('City 9').ids.push('propaganda', 'citizendocs', 'broadcast');
-  g('The Universal Union').ids.push('maskview');
+  g('The Universal Union').ids.push('maskview', 'labour', 'walker');
   g('Civil Protection').ids.push('sectorhall');
 })();
