@@ -211,7 +211,8 @@ Bildverktyget börjar hitta på när ett ark innehåller för mycket. Följ dett
 4. **Emblemet kopieras exakt** från den bifogade bilden. Skriv alltid en uttalad EMBLEM-regel: *copy it exactly, never invent, redraw, simplify, mirror or recolour; if unclear, copy the attached image as closely as possible*. Den gäller både ärmmärket och emblempanelen.
 5. **Max fyra bilagor**: grundsnitt (`uniform-union.jpg`), emblem, armbandsreferens (`ref/armband-<division>.jpg`) och `master-a.jpg` sist. Beskriv vapen i text i stället för att bifoga arket.
 6. **Högst sex paneler**: turnaround, hjälm, armband och märke, emblem, utrustning (en rad, en etikett per föremål), detaljer.
-7. Lägg alltid in en **DO NOT include**-rad som förbjuder det som just gått fel i förra versionen.
+7. **Hjälmpanelen:** skriv uttryckligen att hörselskyddet med antennen (VÄNSTER öra) och den tvådelade andningsdelen syns i *varje* vy, även profilen. Bildverktyget tappar annars hörselskyddet i sidovyn (hände på JURY Rev 3, rättades i omgenerering).
+8. Lägg alltid in en **DO NOT include**-rad som förbjuder det som just gått fel i förra versionen.
 
 ### B5. Miljöscen (16:9)
 

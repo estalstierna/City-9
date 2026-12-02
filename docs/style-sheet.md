@@ -2527,3 +2527,5 @@ Samma regler som JURY Rev 3 (se 5al och *Regler för uniformsark* i design-bible
 | SPEAR | #D9641E | spjutspets genom bruten varningstriangel | orange (TRE streck) | `SPEAR-03-64308` | SHOTGUN, CP-9, FLASHBANG, SHELLS, CUTTER, TAPE | två filter på sidorna av käken, visirband, sot och lera |
 
 Hela promptarna finns i chatten (2026-12-02); nästa division som görs ska kopiera strukturen och byta rader i tabellen.
+
+**Kontroll vid mottagande av divisionsark:** titta särskilt på hjälmpanelens SIDOVY. Den saknade hörselskydd och antenn på JURY Rev 3 första gången. Lägg i hjälmpanelen: *in every helmet view, including the side profile, the earmuff headset cup and its short stub antenna on the LEFT ear and the two-part respirator must be visible.*
