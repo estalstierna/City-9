@@ -169,7 +169,7 @@ G.addCodex({
   },
   biosignal: {
     title: 'Biosignal implant',
-    body: `<p>Every Protection Unit carries a subdermal biosignal transmitter at the base of the skull. It reports life signs and position to Dispatch. When a unit dies, the network knows within a second.</p>
+    body: `<img src="assets/img/biosignal-sheet.webp" alt="The biosignal implant" loading="lazy"><p>Every Protection Unit carries a subdermal biosignal transmitter at the base of the skull. It reports life signs and position to Dispatch. When a unit dies, the network knows within a second.</p>
     <p>Recruits are told it is for their safety. Veterans say the implant also listens to your heart rate during questioning, and that the file it feeds never closes.</p>`,
   },
   helix: {
@@ -339,7 +339,7 @@ G.addCodex({
     },
     contraband: {
       title: 'Contraband grades',
-      body: `<p>Contraband is graded by colour. Possession of each grade is its own violation: GREEN is Level 2, YELLOW Level 4, RED Level 5, BLACK Level 7. Food and medical contraband rules do not apply to members of the Civil Workers' Union (CWU).</p>
+      body: `<img src="assets/img/contraband-sheet.webp" alt="Contraband grades: green, yellow, red, black" loading="lazy"><p>Contraband is graded by colour. Possession of each grade is its own violation: GREEN is Level 2, YELLOW Level 4, RED Level 5, BLACK Level 7. Food and medical contraband rules do not apply to members of the Civil Workers' Union (CWU).</p>
       ${CONTRA.map((c) => `<p><b style="color:${c[1]}">${c[0]}</b></p><ul>${c[2].map((x) => `<li>${x}</li>`).join('')}</ul>`).join('')}`,
     },
     equipment: {
