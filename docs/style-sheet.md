@@ -2587,6 +2587,9 @@ Samma regler som övriga division: tre tunna lodräta silverstreck (grad 03), "C
 |---|---|---|
 | TIDE 03 | `uniform-tide.jpg` | 1 uniform-union · 2 emblems-tide-cipher · 3 armbands-tide-cipher · 4 weapons-cp · 5 master-a |
 | CIPHER 03 | `uniform-cipher.jpg` | samma fem |
-| Enhetsporträtt (4 på en bild: TIDE 04, TIDE OfC, CIPHER 04, CIPHER OfC) | klipps till `portraits/unit-tide-04`, `unit-tide-ofc`, `unit-cipher-04`, `unit-cipher-ofc` | 1 portraits/mira · 2 uniform-tide · 3 uniform-cipher · 4 ref/ofc-helmet |
+| Enhetsporträtt TIDE (2 paneler: 04 och OfC) | klipps till `portraits/unit-tide-04`, `unit-tide-ofc` | 1 portraits/mira · 2 uniform-tide · 3 ref/ofc-helmet |
+| Enhetsporträtt CIPHER (2 paneler: 04 och OfC) | klipps till `portraits/unit-cipher-04`, `unit-cipher-ofc` | 1 portraits/mira · 2 uniform-cipher · 3 ref/ofc-helmet |
+
+(Uppdelat 2026-12-02: en bild med fyra paneler gav för mycket att hålla rätt. TIDE-officerens märke och band har D3 (Sluice), resten D5.)
 
 Märken (distrikt D5 på både band och märke, som armbandsbilderna): `TIDE-03-47315`, `CIPHER-03-29864`; porträtt `TIDE-04-41258`, `TIDE-OfC-52470` (D3), `CIPHER-04-36907`, `CIPHER-OfC-60413`. **TIDE:** vattenhatt-detaljer (gul-svart uppblåsbar krage, höga gummivadare, oljeskinnsyoke, kastlina, båtshake, djupmätare, vattentät lampa); etiketter BOAT HOOK, THROW-LINE, DEPTH GAUGE, LAMP, CP-9, COLLAR. **CIPHER:** headsetkopp på BÅDA öronen, piskantenn och liten röd REC-lampa (undantag från "ett hörselskydd på vänster öra"), radioryggsäck, handledshandset, kodbok, röd penna; etiketter RADIO PACK, HANDSET, CODE BOOK, RED PEN, CP-9, CABLE. Sluice = unit-tide-ofc, Skiff = unit-tide-04 i spelet. Hela promptarna finns i chatten (2026-12-02).
