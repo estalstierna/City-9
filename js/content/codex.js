@@ -176,11 +176,11 @@ G.addCodex({
   },
   helix: {
     title: 'HELIX Division',
-    body: `<img src="assets/img/uniform-helix.webp" alt="HELIX uniform" loading="lazy"><p>HELIX medics wear a white armband trimmed in teal and carry biogel, coagulant and a sidearm they are trained to use without hesitation. They treat Protection Units first, VIPs second, citizens when ordered. Their infirmary sits beneath the Nexus.</p>`,
+    body: `<img src="assets/img/uniform-helix.webp" alt="HELIX uniform" loading="lazy"><img src="assets/img/gear-helix.webp" alt="HELIX field kit" loading="lazy"><p>HELIX medics wear a white armband trimmed in teal and carry biogel, coagulant and a sidearm they are trained to use without hesitation. They treat Protection Units first, VIPs second, citizens when ordered. Their infirmary sits beneath the Nexus.</p>`,
   },
   jury: {
     title: 'JURY Division',
-    body: `<img src="assets/img/uniform-jury.webp" alt="JURY uniform" loading="lazy"><p>Military police of the CCA. JURY handles detention, interrogation and forced confession, and polices other units for malcompliance. A JURY unit at your door is never good news, whatever uniform you wear.</p>`,
+    body: `<img src="assets/img/uniform-jury.webp" alt="JURY uniform" loading="lazy"><img src="assets/img/gear-jury.webp" alt="JURY interrogation kit" loading="lazy"><p>Military police of the CCA. JURY handles detention, interrogation and forced confession, and polices other units for malcompliance. A JURY unit at your door is never good news, whatever uniform you wear.</p>`,
   },
 });
 

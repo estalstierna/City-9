@@ -2618,3 +2618,5 @@ Hela promptarna finns i chatten (2026-12-02). Kontrollera: Overwatch-emblemet se
 | HELIX fältväska uppackad (väska, biogel, scanner och vitt band kopieras från uniformsarket; inget rött kors) | `gear-helix.jpg` | 1 uniform-helix · 2 weapons-cp | SATCHEL, OPEN, BIOGEL, COAGULANT, TOURNIQUET, SCANNER · BANDAGE, BLOOD UNIT, INJECTOR, SUTURE KIT, STRETCHER, HELIX BAND |
 
 Plats i spelet när de finns: `gear-jury.jpg` i codex JURY och *JURY interrogation procedure*, `gear-helix.jpg` i codex *HELIX Division*. Hela promptarna finns i chatten (2026-12-03).
+
+**Klara (2026-12-03):** `gear-jury.jpg` (codex JURY), `gear-helix.jpg` (codex HELIX Division) och ett omgjort `gear-lambda.jpg` (nu med det riktiga handkritade λ med kort högerben, som `lambda-sheet`) inlagda. Kontrollerat: etiketter rätt stavade, sex föremål per rad; JURY-dörrplattan läser "INTERVIEW 2"; HELIX utan rött kors, med turkos spärr och dubbelhelix-bandet; inget blod i något ark. Observation: JURY:s stressmätare och HELIX:s scanner har egna former (de är en uppdukad tolkning, inte exakta kopior av uniformsarkens små föremål).
