@@ -2611,3 +2611,10 @@ Layouten (bord uppifrån, två rader om högst sex föremål, serietagg och en e
 Hela promptarna finns i chatten (2026-12-02). Kontrollera: Overwatch-emblemet sexkantigt, motståndets sjukvårdsband utan kors, TIDE-båten med emblemet exakt kopierat, checkpointkortet blankt.
 
 **Klara (2026-12-02):** `gear-overwatch.jpg` (codex Overwatch), `gear-lambda.jpg` (codex The Lambda Resistance), `gear-cwu.jpg` (codex Citizens, CWU), `vehicle-tide.jpg` (codex TIDE och Civil Protection vehicles), `gear-checkpoint.jpg` (codex Manning a checkpoint). Kontrollerat: alla etiketter rätt stavade; Overwatch-emblemet sexkantigt (rätt); inget rött kors på sjukvårdsbandet; TIDE-båtens emblem och nummer `TS-3/07` rätt; checkpointkortet blankt med guldmärket på stämpel och anslagstavla. Observation: motståndets lambda är ritad som en spetsig Λ (inte det tidigare handkritade λ med kort högerben); den läser som lambda men skiljer sig från `lambda-sheet`.
+
+| Ark (tillägg till 5ar) | Fil i spelet | Bifoga i ordning | Etiketter |
+|---|---|---|---|
+| JURY förhörsutrustning (slate, bojor och stressmätare kopieras från uniformsarket; dörrplatta "INTERVIEW 2"; inga tortyrverktyg, inget blod) | `gear-jury.jpg` | 1 uniform-jury · 2 env/e67-jury-interview · 3 weapons-cp | SLATE, CUFFS, PROBE, RECORDER, FILE, CUP · LAMP, CHAIR, TABLE, PLATE, STAMP, FORM |
+| HELIX fältväska uppackad (väska, biogel, scanner och vitt band kopieras från uniformsarket; inget rött kors) | `gear-helix.jpg` | 1 uniform-helix · 2 weapons-cp | SATCHEL, OPEN, BIOGEL, COAGULANT, TOURNIQUET, SCANNER · BANDAGE, BLOOD UNIT, INJECTOR, SUTURE KIT, STRETCHER, HELIX BAND |
+
+Plats i spelet när de finns: `gear-jury.jpg` i codex JURY och *JURY interrogation procedure*, `gear-helix.jpg` i codex *HELIX Division*. Hela promptarna finns i chatten (2026-12-03).
