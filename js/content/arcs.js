@@ -351,7 +351,7 @@
       title: 'GRID works — evening',
       text: (s) => [
         matePic(s),
-        `@say ${mate(s)}|I ran the numbers again. The Spire doesn’t need it. The Spire draws the same every winter. The extra goes to the Nexus: heating for the upper floors. Six weeks of ${BL[s.c2.dark]} in the dark so the Administrator’s staff are warm.`,
+        `@say ${mate(s)}|I ran the numbers again. The Spire doesn’t need it. The Spire draws the same every winter. The extra goes to the Nexus: heating for the upper floors. Six weeks of ${(BL[s.c2.dark] || 'the dark block')} in the dark so the Administrator’s staff are warm.`,
       ],
       choices: [
         { t: '“File the numbers with Foreman. Officially.”', check: { skill: 'comms', diff: 10, pass: 'x2_grid_1_file', fail: 'x2_grid_1_file_bad' } },
@@ -365,7 +365,7 @@
       checkpoint: true,
       title: 'Substation 4 — the bypass',
       text: (s) => [
-        `Two weeks into the blackout, substation 4 shows a load where there should be none. Somebody has run a cable from the Nexus feed into ${BL[s.c2.dark]}. You follow it to a basement.`,
+        `Two weeks into the blackout, substation 4 shows a load where there should be none. Somebody has run a cable from the Nexus feed into ${(BL[s.c2.dark] || 'the dark block')}. You follow it to a basement.`,
         'At the end of the cable: a CWU electrician in his sixties, kneeling at a junction box with a torch in his teeth. Behind him, through a grating, you can see windows in the dark block lit, one by one, very dimly.',
         '@say Electrician|Clinic lights and the stair lamps. Nothing else. Nobody will ever notice. Except you, apparently.',
       ],
@@ -376,13 +376,13 @@
       ],
     },
     x2_grid_2_out: { text: (s) => [s.c2.end === 'cut' ? 'He goes quietly to Level 4. The clinic lights in the dark block go out one by one.' : 'He goes, without thanking you. The clinic lights go out. You did half a thing, which in City 9 is most things.'], choices: [{ t: 'Continue.', fx: next(1, (st) => (G.distFx && G.distFx(st, st.c2.dark, 4, 8), null)), go: 'u_duty_end' }] },
-    x2_grid_2_hide: { text: (s) => [`You spend an hour in the basement making the load look like line loss. When you climb out, ${BL[s.c2.dark]} has stair lamps and a clinic, and the board in Foreman’s office shows nothing at all.`], choices: [{ t: 'Continue.', fx: next(1, (st) => (st.c2.end = 'hidden', G.distFx && G.distFx(st, st.c2.dark, 0, -12), { cons: 8, res: 6, susp: 3 })), go: 'u_duty_end' }] },
+    x2_grid_2_hide: { text: (s) => [`You spend an hour in the basement making the load look like line loss. When you climb out, ${(BL[s.c2.dark] || 'the dark block')} has stair lamps and a clinic, and the board in Foreman’s office shows nothing at all.`], choices: [{ t: 'Continue.', fx: next(1, (st) => (st.c2.end = 'hidden', G.distFx && G.distFx(st, st.c2.dark, 0, -12), { cons: 8, res: 6, susp: 3 })), go: 'u_duty_end' }] },
     x2_grid_2_hide_bad: { text: ['You get the balance wrong. Substation 4 trips, and the alarm goes to Foreman’s office before you are out of the basement.'], choices: [{ t: 'Continue.', fx: next(1, (st) => (st.c2.end = 'cut', G.discipline(st, 'serious', 'Unauthorised load on the Nexus feed'), { susp: 6 })), go: 'u_duty_end' }] },
     x2_grid_3: verdict('GRID', (s) => [
       s.c2.end === 'hidden' ? `@say ${chief(s)}|Substation 4 shows a line loss I cannot explain. You will not explain it either. Good.` : `@say ${chief(s)}|The winter allocation held. The Nexus is warm. The Spire is lit. That is the whole job.`,
-      s.c2.shortened ? `${BL[s.c2.dark]} gets its lights back two weeks early. Nobody there will ever know why.` : null,
+      s.c2.shortened ? `${(BL[s.c2.dark] || 'the dark block')} gets its lights back two weeks early. Nobody there will ever know why.` : null,
     ]),
-    x2_grid_end: endCard('GRID', (s) => [s.c2.leaked ? `The blackout figures turn up chalked on the end wall of ${BL[s.c2.dark]}, every number, in a neat hand. JURY scrubs them off. They are back the next morning.` : 'The dam roars all winter. The Spire never flickers. The Stacks are cold.']),
+    x2_grid_end: endCard('GRID', (s) => [s.c2.leaked ? `The blackout figures turn up chalked on the end wall of ${(BL[s.c2.dark] || 'the dark block')}, every number, in a neat hand. JURY scrubs them off. They are back the next morning.` : 'The dam roars all winter. The Spire never flickers. The Stacks are cold.']),
   });
 
   G.addScenes(scenes);

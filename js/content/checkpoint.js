@@ -329,7 +329,7 @@
         G.unlock(s, 'checkpoint');
         G.unlock(s, 'citizendocs');
         s.time = 'Day';
-        s.duty.current = 'checkpoint';
+        s.duty.current = 'cpbooth';
       },
       text: (s) => [
         '@img assets/img/env/e59-checkpoint-booth.webp|Window two, Canal Gate 3',
@@ -356,7 +356,7 @@
   G.extend('u_board', {
     choices: (list, s) => {
       if (s.phase !== 'union' || G.rankIdx(s.rank) < G.rankIdx('05')) return list;
-      const mine = { t: '**Checkpoint duty.** The booth at Canal Gate 3: cards, lookups on the terminal, questions, a frisk. Always open.', tag: 'DUTY', tagCls: 'duty', fx: (st) => ((st.duty.current = 'checkpoint'), (st.time = 'Day'), null), go: 'cp_start' };
+      const mine = { t: '**The booth, window two.** Canal Gate 3: cards, lookups on the terminal, questions, a frisk. Always open.', tag: 'DUTY', tagCls: 'duty', fx: (st) => ((st.duty.current = 'cpbooth'), (st.time = 'Day'), null), go: 'cp_start' };
       let at = -1;
       list.forEach((c, i) => c.tag === 'PATROL' && (at = i));
       if (at < 0) at = list.findIndex((c) => c.tag === 'NEW' || c.tag === 'ROUTINE') - 1;

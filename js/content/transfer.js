@@ -73,10 +73,13 @@
   const X = (s) => s.xfer;
   const blockedUntil = (s, d) => (s.flags['xfer_block_' + d] || 0);
 
-  /* on the duty board, for grade 01 */
+  /* a transfer is only offered between chapters: the story arcs of Chapters 2 to 4 (and the later ones) are tied to
+     your division, so changing it in the middle of one could strand you. Chapter 2 must be behind you. */
+  const BETWEEN = (s) => !!(s.c2 && s.c2.done) && Object.keys(s).every((k) => !/^c([2-9]|1[0-5])$/.test(k) || !s[k] || s[k].done === true);
+  /* on the duty board, from grade 03 */
   G.extend('u_board', {
     choices: (list, s) => {
-      if (s.phase !== 'union' || G.rankIdx(s.rank) < G.rankIdx('03') || !s.div || s.mem.xferDay === s.day) return list;
+      if (s.phase !== 'union' || G.rankIdx(s.rank) < G.rankIdx('03') || !s.div || s.mem.xferDay === s.day || !BETWEEN(s)) return list;
       const hi = G.rankIdx(s.rank) > G.rankIdx('01');
       list.push({ t: `**Apply for a transfer to another division.** An exam, set by them.${hi ? ' You will be reduced to grade 01.' : ''}`, tag: 'TRANSFER', tagCls: hi ? 'risk' : 'duty', go: hi ? 'xfer_warn' : 'xfer_pick' });
       return list;

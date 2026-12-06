@@ -384,12 +384,12 @@ suite('chapter 2 arcs for HELIX, RAZOR, SPEAR, VECTOR and GRID', async (browser)
       s.flags.passed_04 = s.flags.passed_03 = s.flags.pb_03 = true;
       G.goto('ch1_end');
     }, div);
-    const w = await randomWalk(page, QUICK ? 300 : 450, { stopAt: ['x2_' + div.toLowerCase() + '_end'] });
+    const w = await randomWalk(page, QUICK ? 450 : 700, { stopAt: ['x2_' + div.toLowerCase() + '_end'] });
     out.push(...w.problems.map((p) => div + ': ' + p));
     if (!w.seen['x2_' + div.toLowerCase() + '_intro']) out.push(div + ': arc never started');
     if (w.ended !== 'x2_' + div.toLowerCase() + '_end' && w.ended !== 'end_deserviced' && w.ended !== 'end_amputated') out.push(div + ': arc did not finish (' + (w.ended || 'none') + ')');
-    const street = Object.keys(w.seen).filter((k) => /^d_(ration|check|market|insp|cast|escort|rail)/.test(k)).length;
-    if (street) out.push(div + ': played UNION street duties');
+    const street = Object.keys(w.seen).filter((k) => /^d_(ration|check|market|insp|cast|escort|rail)/.test(k));
+    if (street.length) out.push(div + ': played UNION street duties: ' + street.slice(0, 6).join(', '));
   }
   return out.concat(errors);
 });
@@ -727,7 +727,7 @@ suite('checkpoint duty (always on the board, cards, lookups, questions, frisks)'
     s.div = 'UNION';
     G.goto('u_board');
     const labels = [...document.querySelectorAll('#story .block.current .choice')].map((x) => x.innerText);
-    const iCp = labels.findIndex((l) => /Checkpoint duty/.test(l));
+    const iCp = labels.findIndex((l) => /The booth, window two/.test(l));
     const iPt = labels.findIndex((l) => /Walk the city/.test(l));
     return { iCp, iPt };
   });
@@ -736,7 +736,7 @@ suite('checkpoint duty (always on the board, cards, lookups, questions, frisks)'
   const r = await page.evaluate(async () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const labels = [...document.querySelectorAll('#story .block.current .choice')];
-    labels.find((x) => /Checkpoint duty/.test(x.innerText)).click();
+    labels.find((x) => /The booth, window two/.test(x.innerText)).click();
     document.querySelector('#story .block.current .choice').click();
     await wait(300);
     const res = { cards: 0, lookups: 0, asks: 0, frisks: 0, termOk: false, decided: 0 };
@@ -989,6 +989,7 @@ suite('changing division mid-career: the warning, the demotion to 01, the way ba
   const r = await page.evaluate(() => {
     const s = G.state();
     Object.assign(s, { phase: 'union', rank: 'SqL', div: 'UNION', merit: 600, hp: 100 });
+    s.c2 = { done: true };
     s.mem.xferDay = -1;
     G.goto('u_board');
     const board = [...document.querySelectorAll('#story .block.current .choice')].map((b) => b.innerText);
@@ -1008,10 +1009,22 @@ suite('changing division mid-career: the warning, the demotion to 01, the way ba
   if (!r.warns || r.scene1 !== 'xfer_warn' || !r.warnText) out.push('the warning did not come first: ' + JSON.stringify(r));
   if (r.rank !== '01' || r.merit > 140 || r.div !== 'HELIX' || !r.demotionLine) out.push('the demotion did not happen: ' + JSON.stringify(r));
   if (r.merit >= 190) out.push('merit should be back below the 01 board threshold (190): ' + JSON.stringify(r));
+  const mid = await page.evaluate(() => {
+    const s = G.state();
+    Object.assign(s, { rank: 'SqL', div: 'UNION', merit: 400 });
+    s.c2 = { done: true };
+    s.c9 = { stage: 2, done: false };
+    s.mem.xferDay = -1;
+    G.goto('u_board');
+    return [...document.querySelectorAll('#story .block.current .choice')].some((b) => /Apply for a transfer/.test(b.innerText));
+  });
+  if (mid) out.push('a transfer must not be offered in the middle of a chapter');
+  await page.evaluate(() => { delete G.state().c9; });
   /* below SqL nothing is lost at 01, and at 03 there is no warning */
   const lo = await page.evaluate(() => {
     const s = G.state();
     Object.assign(s, { rank: '03', div: 'UNION', merit: 90 });
+    s.c2 = { done: true };
     s.mem.xferDay = -1;
     G.goto('u_board');
     const e = [...document.querySelectorAll('#story .block.current .choice')].map((b) => b.innerText).find((x) => /Apply for a transfer/.test(x)) || '';
