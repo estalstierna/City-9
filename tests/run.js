@@ -1190,6 +1190,7 @@ suite('the terminal is reachable on a phone: bottom bar button, first-time hint,
   const r = await page.evaluate(() => {
     const s = G.state();
     Object.assign(s, { phase: 'union', day: 3 });
+    s.world = Object.assign(s.world || {}, { mDay: 3 }); /* no random morning scene in front of the board */
     s.flags.term_hint = false;
     G.beats.forEach((b) => (s.flags['beat_' + b.id] = true));
     G.goto('u_board');
@@ -1201,7 +1202,7 @@ suite('the terminal is reachable on a phone: bottom bar button, first-time hint,
     const open = !!document.getElementById('term');
     btn && btn.click();
     const closed = !document.getElementById('term');
-    return { hint, hasBtn: !!btn, flagged, unlocked, open, closed, navCount: document.querySelectorAll('#bottomnav .nav-btn').length };
+    return { scene: G.state().scene, hint, hasBtn: !!btn, flagged, unlocked, open, closed, navCount: document.querySelectorAll('#bottomnav .nav-btn').length };
   });
   if (!r.hint || !r.hasBtn || !r.flagged || !r.unlocked || !r.open || !r.closed) out.push('terminal on a phone: ' + JSON.stringify(r));
   const w = await page.evaluate(() => { const nav = document.getElementById('bottomnav'); return { sw: nav.scrollWidth, cw: nav.clientWidth }; });
@@ -1916,6 +1917,9 @@ suite('Overwatch divisions: codex, sightings in chapters 8, 11, 12, 15 and on ni
     return { m: s.codex.includes('ota_mace'), t: document.querySelector('#story').innerText.includes('Maces') };
   });
   if (!r.m || !r.t) out.push('Nova Prospekt should bring the Maces: ' + JSON.stringify(r));
+  /* the yard lens scan unlocks the mask view (random play only reaches it sometimes) */
+  r = await page.evaluate(() => { const s = G.state(); G.goto('np_scan'); return s.codex.includes('maskview'); });
+  if (!r) out.push('the Nova Prospekt lens scan should unlock the mask view entry');
   /* night patrol: the Ranger and the Ghost are glimpsed; before the siege only */
   r = await page.evaluate(() => {
     const s = G.state();
