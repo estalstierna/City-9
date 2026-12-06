@@ -459,7 +459,7 @@ suite('chapter 3 for every division', async (browser) => {
 /* Chapters 4 onward share one setup: a Union unit with every earlier chapter done, two days
    after the last one ended. `tweak(s, div, i)` runs in the page (it is sent as source, so it
    can use G but not variables from this file) to set rank, resistance, relations and flags. */
-const CH_END = { 3: 46, 4: 66, 5: 86, 6: 106, 7: 126, 8: 146, 9: 166, 10: 186, 11: 206, 12: 226, 13: 246 };
+const CH_END = { 3: 46, 4: 66, 5: 86, 6: 106, 7: 126, 8: 146, 9: 166, 10: 186, 11: 206, 12: 226, 13: 246, 14: 266 };
 async function chapterSuite(browser, { n, steps, prefer, stopAt, runs, tweak }) {
   const { page, errors } = await openGame(browser);
   const out = [];
@@ -489,6 +489,7 @@ async function chapterSuite(browser, { n, steps, prefer, stopAt, runs, tweak }) 
         if (n > 11) s.c11 = { stage: 9, done: true, endDay: CH_END[11], outcome: 'held', prep: {} };
         if (n > 12) s.c12 = { stage: 0, done: true, endDay: CH_END[12], phase: 'riot', seen: {}, flags: {}, clues: 3, order: 62, blood: 1, freed: i % 2, missed: 1, handled: 6, log: [], ev: [], out: 'held', report: ['truth', 'buried', 'lambda'][i % 3] };
         if (n > 13) s.c13 = { stage: 0, done: true, endDay: CH_END[13], site: 'd3', op: i % 2 ? 'freed' : 'arrested', tape: true, listened: false, escaped: false, charges: ['a', 'b'], deal: 'silent', verdict: 'reprimand', outcome: 'reprimand' };
+        if (n > 14) s.c14 = { stage: 0, done: true, endDay: CH_END[14], outcome: 'parley', saved: 40, lost: 3, flags: {}, seen: {} };
         new Function('return ' + src)()(s, div, i);
         G.goto('u_board');
       },
@@ -1063,6 +1064,63 @@ suite('voices: radio and dispatch are spoken, character voices are opt-in, and t
   await page.waitForTimeout(2500);
   const st = await page.evaluate(() => ({ voices: G.audio.voices(), say: typeof G.audio.say, on: G.audio.on() }));
   if (st.voices !== 2 || st.say !== 'function') out.push('audio api: ' + JSON.stringify(st));
+  return out.concat(errors);
+});
+
+suite('chapter 15 for every division (The Board: the night in the Spire)', async (browser) => {
+  const divs = ['UNION', 'JURY', 'HELIX', 'RAZOR', 'SPEAR', 'VECTOR', 'GRID', 'TIDE'];
+  const { out, page } = await chapterSuite(browser, {
+    n: 15,
+    steps: QUICK ? 120 : 200,
+    runs: QUICK ? divs : divs.concat(divs),
+    stopAt: ['c15_end', 'disc_tribunal'],
+    tweak: (s, div, i) => {
+      Object.assign(s, { rank: 'SqL', merit: 500, lp: 36, res: i % 3 ? 25 : 5 });
+      G.formSquad(s);
+    },
+  });
+  const r = await page.evaluate(() => { const c = G.state().c15; return { ok: !!c, o: c && c.outcome, rec: G.careerRecord(G.state()).match(/undefined|NaN/) }; });
+  if (!r.ok || !r.o) out.push('the night never ended: ' + JSON.stringify(r));
+  if (r.rec) out.push('service record has ' + r.rec[0]);
+  return out;
+});
+
+suite('dispatch: calls, sending a team, misrouting, escalation, and the end of the night', async (browser) => {
+  const { page, errors } = await openGame(browser);
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  const r = await page.evaluate(() => new Promise((res) => {
+    G.goto('u_board');
+    const blk = document.querySelector('#story .block.current');
+    const S = G.state();
+    G.MINIGAMES.dispatch(blk, { sec: 3, speed: 6, doctrine: 'gentle', names: ['A', 'B', 'C', 'D'], partner: 'Nine' }, (ok, d) => res({ ok, d, calls: blk.querySelectorAll('.dp-feed .call').length }));
+    let seenCard = false, sent = 0;
+    const iv = setInterval(() => {
+      const card = blk.querySelector('.dp-card:not(.taken)');
+      if (card) {
+        seenCard = true;
+        card.click();
+        const ap = blk.querySelectorAll('.dp-ap');
+        ap[sent % 4].click();
+        const tm = blk.querySelector('.dp-tm:not(:disabled)');
+        if (tm) { tm.click(); sent++; }
+      }
+    }, 120);
+    setTimeout(() => { clearInterval(iv); res({ timeout: true, seenCard, sent }); }, 25000);
+  }));
+  if (r.timeout) out.push('the night never finished: ' + JSON.stringify(r));
+  else {
+    if (!r.calls) out.push('no call arrived on the radio feed');
+    if (!r.d || r.d.order === undefined || r.d.handled + r.d.ignored + r.d.misrouted < 2) out.push('the night should have handled or lost some calls: ' + JSON.stringify(r.d));
+  }
+  /* leaving everything unanswered should end badly: the order falls */
+  const idle = await page.evaluate(() => new Promise((res) => {
+    G.goto('u_board');
+    const blk = document.querySelector('#story .block.current');
+    G.MINIGAMES.dispatch(blk, { sec: 12, speed: 10, order: 30, names: ['A', 'B', 'C', 'D'] }, (ok, d) => res({ ok, d }));
+    setTimeout(() => res({ timeout: true }), 25000);
+  }));
+  if (idle.timeout || idle.ok || idle.d.ignored < 2) out.push('ignoring every call should fail the night: ' + JSON.stringify(idle));
   return out.concat(errors);
 });
 
