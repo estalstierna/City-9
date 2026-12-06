@@ -1022,6 +1022,50 @@ suite('changing division mid-career: the warning, the demotion to 01, the way ba
   return out.concat(errors);
 });
 
+suite('voices: radio and dispatch are spoken, character voices are opt-in, and the sound layer runs', async (browser) => {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push('PAGEERROR ' + e.message));
+  await page.addInitScript(() => {
+    window.__spoken = [];
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { getVoices: () => [{ name: 'T1', lang: 'en-GB' }, { name: 'T2', lang: 'en-US' }], speak: (u) => { window.__spoken.push({ text: u.text, pitch: u.pitch, voice: u.voice && u.voice.name }); setTimeout(() => u.onend && u.onend(), 5); }, cancel: () => {}, addEventListener: () => {} } });
+  });
+  await page.goto(URL);
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  await page.mouse.click(10, 10);
+  const add = (html) => page.evaluate((h) => { const b = document.createElement('div'); b.className = 'block current'; b.innerHTML = h; document.getElementById('story').append(b); }, html);
+  await add('<div class="dispatch"><span class="lbl">DISPATCH</span><div>All units: curfew is now in force in District 5.</div></div>');
+  await page.waitForTimeout(900);
+  let sp = await page.evaluate(() => window.__spoken);
+  if (!sp.length || !/curfew/.test(sp[0].text)) out.push('a dispatch line should be spoken: ' + JSON.stringify(sp));
+  else if (!(sp[0].pitch < 0.7)) out.push('dispatch should have a low pitch: ' + JSON.stringify(sp[0]));
+  /* character voices are off until asked for */
+  await add('<div class="say"><span class="speaker">Vigil</span><span class="line">Hold the Nexus.</span></div>');
+  await page.waitForTimeout(600);
+  sp = await page.evaluate(() => window.__spoken);
+  if (sp.some((x) => /Hold the Nexus/.test(x.text))) out.push('a dialogue line should not be spoken while Character voices is off');
+  await page.evaluate(() => { const p = G.prefs(); p.voiceall = true; G.savePrefs(p); });
+  await add('<div class="say"><span class="speaker">Vigil</span><span class="line">Hold the Nexus.</span></div><div class="say"><span class="speaker">Granite</span><span class="line">Boots. Now.</span></div>');
+  await page.waitForTimeout(900);
+  sp = await page.evaluate(() => window.__spoken);
+  const vig = sp.find((x) => /Hold the Nexus/.test(x.text)), gra = sp.find((x) => /Boots/.test(x.text));
+  if (!vig || !gra) out.push('with Character voices on, dialogue should be spoken: ' + JSON.stringify(sp));
+  else if (vig.pitch === gra.pitch && vig.voice === gra.voice) out.push('two speakers should not sound identical: ' + JSON.stringify([vig, gra]));
+  /* switching it off silences everything */
+  await page.evaluate(() => { const p = G.prefs(); p.voice = false; p.voiceall = false; G.savePrefs(p); window.__spoken.length = 0; });
+  await add('<div class="radio"><span class="lbl">RADIO</span><div>Unit nine, report.</div></div>');
+  await page.waitForTimeout(700);
+  if ((await page.evaluate(() => window.__spoken.length)) !== 0) out.push('nothing should be spoken with Radio voices off');
+  /* the life layer: breathing, pulse and far-off sounds run without errors while the mask HUD is on and the unit is hurt */
+  await page.evaluate(() => { const s = G.state(); s.hp = 20; s.susp = 70; G.goto('u_board'); document.body.classList.add('hud-on'); });
+  await page.waitForTimeout(2500);
+  const st = await page.evaluate(() => ({ voices: G.audio.voices(), say: typeof G.audio.say, on: G.audio.on() }));
+  if (st.voices !== 2 || st.say !== 'function') out.push('audio api: ' + JSON.stringify(st));
+  return out.concat(errors);
+});
+
 suite('division transfer exam at grade 01', async (browser) => {
   const { page, errors } = await openGame(browser);
   const out = [];
@@ -1328,7 +1372,7 @@ suite('patrol on the map, cinematic scenes and the mask HUD', async (browser) =>
   });
   if (!fx.hero || !fx.face || !fx.hud || !fx.rx) out.push('cinematic/HUD not applied: ' + JSON.stringify(fx));
   if (fx.offHero || fx.offHud) out.push('cinematic/HUD did not switch off: ' + JSON.stringify(fx));
-  if (fx.toggles !== 'cine,hud,live') out.push('menu toggles: ' + fx.toggles);
+  if (fx.toggles !== 'voice,voiceall,cine,hud,live') out.push('menu toggles: ' + fx.toggles);
   return out.concat(errors);
 });
 
