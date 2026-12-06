@@ -2620,3 +2620,25 @@ Hela promptarna finns i chatten (2026-12-02). Kontrollera: Overwatch-emblemet se
 Plats i spelet när de finns: `gear-jury.jpg` i codex JURY och *JURY interrogation procedure*, `gear-helix.jpg` i codex *HELIX Division*. Hela promptarna finns i chatten (2026-12-03).
 
 **Klara (2026-12-03):** `gear-jury.jpg` (codex JURY), `gear-helix.jpg` (codex HELIX Division) och ett omgjort `gear-lambda.jpg` (nu med det riktiga handkritade λ med kort högerben, som `lambda-sheet`) inlagda. Kontrollerat: etiketter rätt stavade, sex föremål per rad; JURY-dörrplattan läser "INTERVIEW 2"; HELIX utan rött kors, med turkos spärr och dubbelhelix-bandet; inget blod i något ark. Observation: JURY:s stressmätare och HELIX:s scanner har egna former (de är en uppdukad tolkning, inte exakta kopior av uniformsarkens små föremål).
+
+## 5as. OVERWATCH-DIVISIONER (OTA): sigill, plåtar och uniformer (Rev 1, 2026-12-06)
+
+Sex divisioner i Transhuman Arm, alla i Overwatch-systemet (sexkant + kil + cirkel), ingen tyg: märkena är målade på plåt, **inga armband** (de byttes mot skulderplåtar). Spelaren är CP och blir aldrig OTA; divisionerna möts, läses om och undviks.
+
+| Division | Sigill (inuti sexkanten) | Färg | Kod | Plåt |
+|---|---|---|---|---|
+| SENTINEL | ring i ring mellan två pelare | cyan | C9-OTA-S | 1 kil |
+| ECHO | kilen 3 gånger i fallande storlek | cyan | C9-OTA-E | 1 kil |
+| KING (Elite) | röd kil med tre kronspetsar | vit/röd | C9-OTA-K | 2 kilar |
+| RANGER | sikteskors (ring, 4 streck, lodrät linje) | cyan, smal kant | C9-OTA-R | 1 kil |
+| GHOST | bara konturer, släckt springa | stålgrå, matt | C9-OTA-G | 1 kontur-kil |
+| MACE | kil med taggad cirkel (klubba) över | hazard-orange | C9-OTA-M | 1 kil |
+
+Filer (källa `.jpg`, spelet laddar `.webp`):
+- `ota-div-sigils` (sigillarket, 6 st), `ota-div-markings` (plåtar, bröststencils, standar)
+- `uniform-ota-<div>` (Rev 3-mall: front/sida/bak, 4 närbilder, 5 föremål): ECHO = OWS-basen oförändrad + stasistagg; SENTINEL = vaktutförande med ryggsköld; KING = OWE-bas med kronspetsar och röd underarmsskärm; RANGER = lättare rustning, mantel och monokel; GHOST = matt, inget ljus alls; MACE = tung bröstplatta, flashgranater, klubbbatong.
+- `portraits/ota-<div>` (helfigur, codex), `portraits/ota-<div>-bust` (överkropp, scener), `emblems/ota-<div>` (sigill).
+
+Prompt-ordning som fungerade: sigillen först (kopieras sedan exakt), sedan "Division Markings" i samma layout som `ota-insignia`, sedan ett uniformsark per division (ECHO först eftersom den är kroppsbasen). Prompter: se chatten 2026-12-06.
+
+**I spelet** (`js/content/ota.js`, codex-gruppen *Overwatch*, 7 poster; `G.otaSight(s, key)` låser upp post och översikt): SENTINEL i kapitel 8 (Morows vakt) och kapitel 15 (Spirekorridoren), ECHO och KING när transporten landar i kapitel 11, MACE i kapitel 12 (kravallen på Nova Prospekt), RANGER och GHOST som nattpatrullens händelser *A glint on the roof* och *Nobody in the doorway* (bara före belägringen, då garnisonen dras tillbaka). Ännu inte gjort: egna OTA-porträtt med namn, OTA i checkpointen, ARV-6/transport per division, SENTINEL-skölden som egen prop.

@@ -136,7 +136,11 @@
       lines.push(`${POS[k].name}: ${dmg ? `pressed hard, integrity ${Math.max(0, Math.round(p.hp))}` : 'held'}${here.length ? '' : ' (nobody posted)'}.`);
       if (p.hp <= 0) lines.push(`@sys ${POS[k].name.toUpperCase()} BREACHED.`);
     });
-    if (g.helpAt && h === g.helpAt) lines.push('@sys The Overwatch transport comes in low over the river, guns turning. The pressure on every position eases.');
+    if (g.helpAt && h === g.helpAt) {
+      lines.push('@sys The Overwatch transport comes in low over the river, guns turning. The pressure on every position eases.');
+      lines.push('@sys A KING comes down the ramp first, white and red, a radio on his shoulder, and six ECHO behind him in a line. He does not ask who is in charge. He looks at the roof, then at the forecourt, and the line splits in two.');
+      if (G.otaSight) (G.otaSight(s, 'echo'), G.otaSight(s, 'king'));
+    }
     if (g.civ && (g.pos.forecourt.hp < 40 || g.pos.gate.hp <= 0) && Math.random() < 0.5) {
       const n = 3 + Math.floor(Math.random() * 6);
       g.civHurt += n;

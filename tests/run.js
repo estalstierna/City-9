@@ -1883,6 +1883,78 @@ suite('saves: autosave, export and import round-trip', async (browser) => {
   return out.concat(w.problems, errors);
 });
 
+suite('Overwatch divisions: codex, sightings in chapters 8, 11, 12, 15 and on night patrol', async (browser) => {
+  const { page, errors } = await openGame(browser);
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  const ks = ['sentinel', 'echo', 'king', 'ranger', 'ghost', 'mace'];
+  const base = await page.evaluate((ks) => {
+    const g = G.CODEX_GROUPS.find((x) => x.title === 'Overwatch');
+    const miss = ks.filter((k) => !G.codexEntries['ota_' + k] || !G.codexEntries['ota_' + k].body.includes('uniform-ota-' + k + '.webp')).concat(G.codexEntries.otadivisions ? [] : ['otadivisions']);
+    return { group: g ? g.ids.length : 0, miss };
+  }, ks);
+  if (base.group !== 7) out.push('the Overwatch codex group should list 7 entries: ' + base.group);
+  if (base.miss.length) out.push('missing Overwatch entries: ' + base.miss.join(', '));
+  /* Chapter 8: Morow’s guard */
+  let r = await page.evaluate(() => { const s = G.state(); G.goto('c8_start'); return { c: s.codex.includes('ota_sentinel'), o: s.codex.includes('otadivisions'), t: document.querySelector('#story').innerText.includes('Sentinels') }; });
+  if (!r.c || !r.o || !r.t) out.push('chapter 8 should show and unlock the Sentinels: ' + JSON.stringify(r));
+  /* Chapter 11: the transport brings a King and his Echo */
+  r = await page.evaluate(() => {
+    const s = G.state();
+    s.c11 = { stage: 1, prep: {}, siege: null, done: false };
+    G.sgStart(s);
+    s.c11.siege.helpAt = 1;
+    G.sgResolve(s, 'resupply');
+    return { e: s.codex.includes('ota_echo'), k: s.codex.includes('ota_king'), log: (s.c11.siege.log || []).join(' ').includes('KING') };
+  });
+  if (!r.e || !r.k || !r.log) out.push('the transport in Chapter 11 should bring a King and Echo: ' + JSON.stringify(r));
+  /* Chapter 12: a Mace breach squad */
+  r = await page.evaluate(() => {
+    const s = G.state();
+    s.c12 = { stage: 3, phase: 'map', seen: {}, flags: {}, clues: 0, order: 60, blood: 0, freed: 0, missed: 0, handled: 0, log: [], ev: [], at: 'gate', hour: 14, end: 22, report: null };
+    G.goto('np_alarm');
+    return { m: s.codex.includes('ota_mace'), t: document.querySelector('#story').innerText.includes('Maces') };
+  });
+  if (!r.m || !r.t) out.push('Nova Prospekt should bring the Maces: ' + JSON.stringify(r));
+  /* night patrol: the Ranger and the Ghost are glimpsed; before the siege only */
+  r = await page.evaluate(() => {
+    const s = G.state();
+    s.c11 = null;
+    const res = {};
+    for (const [k, id] of [['rooftop', 'ranger'], ['shade', 'ghost']]) {
+      s.mem.ptDist = 'd5';
+      s.mem.ptNight = true;
+      G.goto('pt_start');
+      const p = s.pt;
+      const nodes = { rooftop: 'plaza', shade: 's9' };
+      p.ev = [{ k, node: nodes[k], ttl: 2, id: 90 }];
+      p.at = nodes[k];
+      p.cur = 90;
+      G.goto('pt_ev');
+      const b = document.querySelector('#story .block.current .choice');
+      if (b) b.click();
+      res[id] = s.codex.includes('ota_' + id);
+      s.pt = null;
+    }
+    return res;
+  });
+  if (!r.ranger) out.push('the glint on the roof never unlocked the Ranger: ' + JSON.stringify(r));
+  if (!r.ghost) out.push('the empty doorway never unlocked the Ghost: ' + JSON.stringify(r));
+  /* the siege withdraws the garrison: no more sightings in the pool */
+  r = await page.evaluate(() => {
+    const s = G.state();
+    s.c11 = { stage: 1, done: false };
+    let n = 0;
+    for (let i = 0; i < 80; i++) { s.mem.ptDist = 'd5'; s.mem.ptNight = true; G.goto('pt_start'); if (s.pt.ev.some((e) => e.k === 'rooftop' || e.k === 'shade')) n++; s.pt = null; }
+    return n;
+  });
+  if (r) out.push('Overwatch should not be glimpsed on night patrol after the siege starts: ' + r);
+  /* Chapter 15: the Sentinels line the corridor */
+  r = await page.evaluate(() => { const s = G.state(); s.codex = s.codex.filter((x) => x !== 'ota_sentinel'); G.goto('c15_start'); return { c: s.codex.includes('ota_sentinel'), t: document.querySelector('#story').innerText.includes('Sentinel') }; });
+  if (!r.c || !r.t) out.push('the Spire corridor should show the Sentinels: ' + JSON.stringify(r));
+  return out.concat(errors);
+});
+
 /* ---------------------------------------------------------------- run */
 (async () => {
   const browser = await chromium.launch();

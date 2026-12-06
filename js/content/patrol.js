@@ -121,6 +121,15 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
       { t: 'Pull it out and call HELIX.', check: ['fitness', 5], ok: ['A citizen, cold, not breathing. HELIX takes the body. JURY will take the file.', { merit: 2 }, [0, 0]], bad: ['The current takes it under the gate before you can reach it.', { hp: -4 }, [0, 0]] },
       { t: 'Push it on with your boot. Not your district.', out: ['It goes under the gate and away towards the Works.', { cons: -3 }, [0, 0]] },
     ] },
+    /* the garrison's own, seen from the street (Overwatch divisions, js/content/ota.js). Before the siege only. */
+    rooftop: { at: ['plaza', 'bridge', 's22'], ttl: 2, night: true, ota: 'ranger', when: (s) => !(s.c11 && (s.c11.stage >= 1 || s.c11.done)), icon: '⌖', name: 'A glint on the roof', text: 'A point of cyan on the ridge of the old weaving hall, there and gone, the colour of a rifle cell. Nobody on the street has looked up. Nobody on the street is going to.', opts: [
+      { t: 'Log it as a lamp fault on the roof.', out: ['The log accepts it. Nobody from Overwatch ever corrects a log.', { merit: 1 }, [0, 0]] },
+      { t: 'Mark the roof for Overwatch and walk on, without looking up.', tag: 'BY THE BOOK', cls: 'loyal', out: ['You write the address and a time. Whoever is up there will read it, and you will never know whether they did.', { merit: 2, lp: 1 }, [0, 0]] },
+    ] },
+    shade: { at: ['s9', 's14', 'bazaar'], ttl: 1, night: true, ota: 'ghost', when: (s) => !(s.c11 && (s.c11.stage >= 1 || s.c11.done)), icon: '◌', name: 'Nobody in the doorway', text: 'Your lenses report a clean street. Your partner swears there is a man in the doorway across the road. When you look again there is nobody there, and the stone of the doorway is warm.', opts: [
+      { t: 'Write it up as a sensor fault.', out: ['GRID logs it as a ghost return. It is the first honest thing the form has said all week.', { susp: -1 }, [0, 0]] },
+      { t: 'Call it in to Overwatch.', tag: 'BY THE BOOK', cls: 'loyal', out: ['Dispatch is silent for a long time, then says: no report. You are to forget the doorway. You are not told how.', { merit: 1, cons: -1 }, [0, 0]] },
+    ] },
   });
   /* the division's work comes to you: an assignment from today's board, at a place that fits it */
   const DIV_NODE = { UNION: 'plaza', HELIX: 'precinct', JURY: 'precinct', RAZOR: 'bridge', SPEAR: 'gate', VECTOR: 's9', GRID: 'bazaar', TIDE: 'gate' };
@@ -365,6 +374,7 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
           q.ev = q.ev.filter((x) => x.id !== q.cur);
           q.faceFile = null;
           q.done++;
+          if (EVENTS[e.k].ota && G.otaSight) G.otaSight(st, EVENTS[e.k].ota);
           const b = NODES[q.at].block;
           if (b && res[2] && D.id === 'd5') G.distFx(st, b, res[2][0], res[2][1]);
           tick(st);
