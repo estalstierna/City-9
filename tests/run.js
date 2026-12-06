@@ -1183,6 +1183,32 @@ suite('the Register: names and fates, who stops appearing, the wall and the term
   return out.concat(errors);
 });
 
+suite('the terminal is reachable on a phone: bottom bar button, first-time hint, codex entry', async (browser) => {
+  const { page, errors } = await openGame(browser, { viewport: { width: 390, height: 800 } });
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  const r = await page.evaluate(() => {
+    const s = G.state();
+    Object.assign(s, { phase: 'union', day: 3 });
+    s.flags.term_hint = false;
+    G.beats.forEach((b) => (s.flags['beat_' + b.id] = true));
+    G.goto('u_board');
+    const hint = /CCA TERMINAL/.test(document.querySelector('#story .block.current').innerText);
+    const btn = [...document.querySelectorAll('#bottomnav .nav-btn')].find((b) => /Term/i.test(b.innerText));
+    const flagged = !!G.state().flags.term_hint;
+    const unlocked = G.state().codex.includes('terminal');
+    btn && btn.click();
+    const open = !!document.getElementById('term');
+    btn && btn.click();
+    const closed = !document.getElementById('term');
+    return { hint, hasBtn: !!btn, flagged, unlocked, open, closed, navCount: document.querySelectorAll('#bottomnav .nav-btn').length };
+  });
+  if (!r.hint || !r.hasBtn || !r.flagged || !r.unlocked || !r.open || !r.closed) out.push('terminal on a phone: ' + JSON.stringify(r));
+  const w = await page.evaluate(() => { const nav = document.getElementById('bottomnav'); return { sw: nav.scrollWidth, cw: nav.clientWidth }; });
+  if (w.sw > w.cw + 2) out.push('the bottom bar overflows with the terminal button: ' + JSON.stringify(w));
+  return out.concat(errors);
+});
+
 suite('division transfer exam at grade 01', async (browser) => {
   const { page, errors } = await openGame(browser);
   const out = [];

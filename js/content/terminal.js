@@ -144,6 +144,30 @@
     el = null;
   }
   G.openTerminal = open;
+  /* phones have no top-bar buttons: the bottom bar gets the terminal too */
+  G.ICONS.term = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>';
+  G.NAV.splice(3, 0, { id: 'term', label: 'Term', icon: G.ICONS.term, act: () => (el ? close() : open()), if: (s) => s.phase === 'union' });
+  /* the first time the board is shown, say that it exists */
+  G.extend('u_board', {
+    text: (lines, s) => {
+      if (!s.flags.term_hint && s.day >= 1) lines.push('@sys CCA TERMINAL: your console is always open. On a phone, tap TERM in the bottom bar; on a computer, Terminal in the top bar. Type help for commands. query <cid> looks a citizen up.');
+      return lines;
+    },
+  });
+  G.afterRender.push((sc, id, block) => {
+    const s = G.state();
+    if (id === 'u_board' && s && s.phase === 'union' && !s.flags.term_hint && /CCA TERMINAL/.test(block.textContent)) {
+      s.flags.term_hint = true;
+      G.unlock(s, 'terminal');
+    }
+  });
+  G.addCodex({
+    terminal: {
+      title: 'The CCA terminal',
+      body: '<img src="assets/img/terminal.webp" alt="The CCA operator console" loading="lazy"><p>Every unit has a console. It is always open: <b>Term</b> in the bottom bar on a phone, <b>Terminal</b> in the top bar on a computer. Type commands or tap the buttons under the screen.</p><p><b>help</b> lists them. <b>whoami</b> shows your designation. <b>files</b> lists the citizens you have filed. <b>query &lt;cid&gt;</b> looks a citizen up (at a checkpoint it answers for the person at your window). <b>roster</b>, <b>orders</b>, <b>city</b>, <b>jury</b> and <b>register</b> show the rest. Everything typed here is logged.</p>',
+    },
+  });
+  G.CODEX_GROUPS.find((g) => g.title === 'Procedure').ids.push('terminal');
   G.closeTerminal = close;
 
   const addButton = () => {
