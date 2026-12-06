@@ -1124,6 +1124,52 @@ suite('dispatch: calls, sending a team, misrouting, escalation, and the end of t
   return out.concat(errors);
 });
 
+suite('the Register: names and fates, who stops appearing, the wall and the terminal', async (browser) => {
+  const { page, errors } = await openGame(browser);
+  const out = [];
+  await page.evaluate(SERVICE, {});
+  const r = await page.evaluate(() => {
+    const s = G.state();
+    Object.assign(s, { phase: 'union', day: 200, res: 5 });
+    s.c8 = { consolDone: true, consolBlock: 's9' };
+    s.files = {};
+    const V = ['WARNING', 'RELEASED', 'DETAINED', '+3 PTS', 'NO RECORD', 'WARNING'];
+    for (let i = 0; i < 60; i++) s.files['3' + String(i).padStart(4, '0')] = { cid: '3' + String(i).padStart(4, '0'), type: 'standard', desc: 'a citizen', face: i % 12, points: 3, stops: 1 + (i % 3), last: 40 + i, lastVerdict: V[i % 6] };
+    s.files['39999'] = { cid: '39999', type: 'standard', desc: 'x', face: 2, points: 20, stops: 1, last: 5, lastVerdict: 'AMPUTATED', amputated: true };
+    ['c8', 'c10', 'c11', 'c13', 'c15'].forEach((k) => G.regAdvance(s, k));
+    G.regAdvance(s, 'c8');
+    const sum = G.regSummary(s);
+    const html = G.registerHtml(s);
+    const f = Object.values(s.files);
+    const gone = f.filter((x) => x.gone).length;
+    const live = f.filter(G.regAlive);
+    /* nobody who is gone is met again */
+    s.files = Object.fromEntries(Object.entries(s.files).filter(([k, x]) => x.gone || x.amputated));
+    let met = 0;
+    for (let i = 0; i < 300; i++) { const c = G.makeCitizen(s); if (s.files[c.cid]) met++; }
+    return { sum, hasNames: /<b>[A-Z][a-z]+ [A-Z][a-z]+<\/b>/.test(html), noUndef: !/undefined|NaN/.test(html), gone, live: live.length, met, resBefore: 5, resAfter: s.res, amp: sum.by.amputated };
+  });
+  if (!r.hasNames || !r.noUndef) out.push('the wall should show names and no undefined: ' + JSON.stringify(r));
+  if (!r.sum.by.relocated || !r.sum.by.present) out.push('fates should vary (relocated by the consolidation, others still here): ' + JSON.stringify(r.sum));
+  if (r.amp !== 1) out.push('the amputated file should stay amputated: ' + JSON.stringify(r.sum));
+  if (r.met !== 0) out.push('people who are gone must not come back to a checkpoint: ' + r.met);
+  if (r.resAfter < r.resBefore) out.push('lambda fates should not lower resistance');
+  /* the terminal and the roster */
+  const t = await page.evaluate(() => { const s = G.state(); return { reg: G.termRun('register').join(' '), q: G.termRun('query 30001').join(' ') }; });
+  if (!/THE REGISTER/.test(t.reg)) out.push('terminal register: ' + t.reg);
+  /* the wall ends chapter 15 for everybody */
+  const w = await page.evaluate(() => {
+    const s = G.state();
+    s.c15 = { stats: { order: 50 }, done: true };
+    G.goto('c15_end');
+    const has = [...document.querySelectorAll('#story .block.current .choice')].some((b) => /Read the Register/.test(b.innerText));
+    G.goto('reg_wall');
+    return { has, wall: !!document.querySelector('#story .block.current .reg-wall .rg-card') };
+  });
+  if (!w.has || !w.wall) out.push('the wall at the end of chapter 15: ' + JSON.stringify(w));
+  return out.concat(errors);
+});
+
 suite('division transfer exam at grade 01', async (browser) => {
   const { page, errors } = await openGame(browser);
   const out = [];

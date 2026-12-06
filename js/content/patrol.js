@@ -97,7 +97,7 @@
       { t: 'Take command of the plaza.', tag: 'CROWD', cls: 'duty', go: 'crowd', out: ['', {}, [0, 0]] },
       { t: 'Call GRID and stay at the edge.', out: ['GRID restarts the screen. The crowd stays, watching the Administrator speak, saying nothing.', {}, [0, 2]] },
     ] },
-    face: { at: ['s9', 's14', 's22', 'bazaar', 'plaza'], ttl: 3, icon: '☺', name: 'A face you know', when: (s) => Object.values(s.files || {}).some((f) => f.face !== undefined && !f.amputated), text: (s) => {
+    face: { at: ['s9', 's14', 's22', 'bazaar', 'plaza'], ttl: 3, icon: '☺', name: 'A face you know', when: (s) => Object.values(s.files || {}).some((f) => f.face !== undefined && !f.amputated && !f.gone), text: (s) => {
       const f = s.pt.faceFile;
       return `@portrait ${G.DOC_FACES[f.face].img}|CID ${f.cid}
 On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: ${f.lastVerdict || 'stopped'}. They have seen you.`;
@@ -348,7 +348,7 @@ On the corner, someone from your files: CID ${f.cid}, ${f.desc}. Day ${f.last}: 
         const e = p.ev.find((x) => x.id === p.cur);
         if (!e) return 'pt_map';
         if (e.k === 'assign') p.assignKey = e.key;
-        if (e.k === 'face' && !p.faceFile) p.faceFile = pick(Object.values(s.files || {}).filter((f) => f.face !== undefined && !f.amputated));
+        if (e.k === 'face' && !p.faceFile) p.faceFile = pick(Object.values(s.files || {}).filter((f) => f.face !== undefined && !f.amputated && !f.gone));
       },
       text: (s) => {
         const e = EVENTS[P(s).ev.find((x) => x.id === P(s).cur).k];

@@ -67,7 +67,7 @@
 
   function makeCitizen(s) {
     s.files = s.files || {};
-    const known = Object.values(s.files).filter((f) => !f.amputated);
+    const known = Object.values(s.files).filter((f) => !f.amputated && !f.gone);
     if (known.length && Math.random() < 0.3) {
       const f = G.pick(known);
       return newEncounter(s, f.type, f.cid, f.desc, f.points, f.face !== undefined ? f.face : G.pickFace(f.type === 'cwu'));

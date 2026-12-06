@@ -39,7 +39,7 @@
 
   const beatDue = (s, when) => G.beats.some((b) => b.time === when && !s.flags['beat_' + b.id] && b.when(s));
   const candidates = (s) =>
-    Object.values(s.files || {}).filter((f) => f.face !== undefined && G.DOC_FACES && G.DOC_FACES[f.face] && kindOf(f) && (f.last || 0) <= s.day - 2 && (f.echoDay || -99) <= s.day - 8 && (f.echoes || 0) < 3);
+    Object.values(s.files || {}).filter((f) => f.face !== undefined && !f.gone && G.DOC_FACES && G.DOC_FACES[f.face] && kindOf(f) && (f.last || 0) <= s.day - 2 && (f.echoDay || -99) <= s.day - 8 && (f.echoes || 0) < 3);
 
   const VARIANTS = {
     mercy: ['cells', 'shield', 'drawing'],

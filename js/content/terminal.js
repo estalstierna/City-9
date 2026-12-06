@@ -32,6 +32,8 @@
       if (cid === '81185') return ['CID 81185 (HC-SeC-81185)', 'STATUS   HIGH COMMAND', 'HOME     the Sector', 'ACCESS   DENIED — THIS QUERY IS LOGGED.'];
       if (G.cp && G.cp.cur && String(G.cp.cur.cid) === cid) return G.cp.lookup();
       const f = files(s).find((x) => String(x.cid) === cid);
+      if (f && G.regEnsure) G.regEnsure(s);
+      if (f && f.life) return [`CID ${f.cid} · ${f.life.name}`, `WORK   ${f.life.job}`, `STATUS ${(G.REG_FATE[f.life.fate] || { label: f.life.fate }).label.toUpperCase()}`, `LAST   day ${f.last} — ${f.lastVerdict || 'stopped'}`];
       return f ? [`CID ${f.cid}`, `DESC   ${f.desc || '—'}`, `LAST   day ${f.last} — ${f.lastVerdict || 'stopped'}`, f.amputated ? 'STATUS AMPUTATED' : 'STATUS ACTIVE'] : [`CID ${cid}: NO RECORD HELD BY THIS UNIT.`];
     },
     roster: (s) => {
@@ -42,6 +44,7 @@
     city: (s) => [`DAY ${s.day} · ${s.time || ''}`, `WATCH LEVEL  ${bar(s.susp || 0)} ${s.susp || 0}`, s.c11 && s.c11.done ? 'NEXUS: ' + (s.c11.outcome || '—').toUpperCase() : 'NEXUS: HELD', s.c12 && s.c12.done ? 'NOVA PROSPEKT: ' + (s.c12.out || '—').toUpperCase() : null].filter(Boolean),
     jury: (s) => (s.jf && s.jf.ev ? [`JURY FILE: ${s.jf.ev.length} page${s.jf.ev.length === 1 ? '' : 's'}.`, 'Contents are not displayed on this terminal.'] : ['JURY FILE: THIN.']),
     np: (s) => (s.c12 && s.c12.out ? ['NOVA PROSPEKT — INCIDENT REPORT', `  HANDLED   ${s.c12.handled}`, `  MISSED    ${s.c12.missed}`, `  ORDER     ${s.c12.order}%`, `  RELEASED  ${s.c12.freed}`, `  OUTCOME   ${s.c12.out.toUpperCase()}`] : ['NO INCIDENT REPORT HELD.']),
+    register: (s) => { if (!G.regSummary) return ['NO REGISTER ON THIS TERMINAL.']; const r = G.regSummary(s); const l = ['THE REGISTER · ' + r.total + ' FILED']; Object.keys(r.by).forEach((k) => l.push(`  ${(G.REG_FATE[k] || { label: k }).label.toUpperCase().padEnd(22)} ${r.by[k]}`)); l.push('', 'Roster → Open the Register shows the faces.'); return l; },
     lambda: (s) => (G.fx(s, { susp: 1 }), ['COMMAND NOT RECOGNISED.', 'THIS TERMINAL IS LOGGED.']),
     freeman: () => ['DESIGNATION: ANTICITIZEN ONE.', 'NO OTHER NAME IS ON FILE.'],
   };

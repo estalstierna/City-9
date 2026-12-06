@@ -1024,3 +1024,14 @@ figure.pic.portrait.scan { position: relative; overflow: hidden; }
 .dp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; } .dp-ap { background: transparent; border: 1px solid #25505e; color: #9ae8f5; padding: 5px 12px; font: inherit; font-size: 12px; letter-spacing: .08em; cursor: pointer; } .dp-ap.on { background: rgba(95,200,221,.2); border-color: #9ae8f5; color: #fff; }
 .dp-teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; } .dp-tm { text-align: left; background: rgba(255,255,255,.03); border: 1px solid #25505e; color: #cfd8dc; padding: 6px 9px; font: inherit; font-size: 12.5px; cursor: pointer; } .dp-tm:disabled { opacity: .45; cursor: default; } .dp-tm.idle:not(:disabled) { border-color: #6fbf73; } .dp-tm small { display: block; color: #8a979c; } .dp-tm.down { border-color: #6b2a28; }
 @media (max-width: 700px) { .dp-top { grid-template-columns: 1fr; } .dp-feed { max-height: 170px; } }
+
+/* ---- the Register */
+.reg-wall, #modal-body .rg-grid { font-size: 13.5px; }
+.rg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 6px 0 14px; }
+.rg-card { display: flex; gap: 9px; margin: 0; padding: 8px; border: 1px solid #25505e; background: rgba(255,255,255,.02); }
+.rg-card img, .rg-card i { width: 54px; height: 54px; object-fit: cover; flex: none; border: 1px solid var(--line); filter: grayscale(.5); }
+.rg-card figcaption { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+.rg-card b { color: #cfd8dc; } .rg-card small { color: #8a979c; font-size: 11.5px; } .rg-card em { font-style: normal; color: #aab6bb; font-size: 12px; } .rg-card u { text-decoration: none; color: #e8d08a; font-size: 12px; }
+.rg-fate { font: 600 10.5px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #8fe0a0; }
+.rg-card.mid .rg-fate { color: #e8d08a; } .rg-card.lam .rg-fate { color: #9ae8f5; } .rg-card.bad .rg-fate { color: #ff9a8a; } .rg-card.bad { opacity: .75; } .rg-card.lam { border-color: #9ae8f5; }
+.rg-close { margin-top: 12px; padding: 10px 12px; border-left: 3px solid #d9a441; background: rgba(217,164,65,.06); }

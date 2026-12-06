@@ -26,6 +26,7 @@
   };
   const make = (s, mod) => {
     mod = mod || {};
+    G.regEnsure && G.regEnsure(s);
     const c = G.makeCitizen(s);
     if (mod.sick) {
       const wf = G.DOC_FACES.map((x, i) => i).filter((i) => G.DOC_FACES[i].m === false && !G.DOC_FACES[i].cwu && !/old woman/.test(G.DOC_FACES[i].age));
@@ -188,7 +189,9 @@
       sayLine('', cur.sick ? '<i>A woman with a feverish child in her arms comes to the window. The child is breathing in short, quick breaths.</i>' : `<i>${cur.desc[0].toUpperCase()}${cur.desc.slice(1)} steps up to the window and puts a card on the counter.</i>`);
       if (cur.echo) {
         const v0 = cur.echo.lastVerdict || 'stopped';
-        sayLine('', `<em>You know this face. CID ${cur.cid}, day ${cur.echo.last}: ${v0}.</em>`);
+        sayLine('', `<em>You know this face: ${cur.echo.life ? cur.echo.life.name + ', ' : ''}CID ${cur.cid}, day ${cur.echo.last}: ${v0}.</em>`);
+        if (cur.echo.life && cur.echo.life.fate === 'lambda') sayLine('Them:', '“I have a different number now. Do not look too hard.”');
+        if (cur.echo.life && cur.echo.life.fate === 'cells') sayLine('Them:', '“They let me out of Level 4. I am not to talk about it.”');
         if (/WARN|RELEASED|NO FINDINGS|reduced/.test(v0)) {
           sayLine('Them:', '“You let me go, last time. I have not forgotten.”');
           if (Math.random() < 0.6) cur.gift = true;
